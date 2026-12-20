@@ -1,0 +1,8 @@
+{ k: 8, r: 14, inputs: 168, best: 175, long: 350, steps: 167 }
+{ k: 8, r: 15, inputs: 180, best: 187, long: 375, steps: 179 }
+{ k: 9, r: 17, inputs: 238, best: 246, long: 493, steps: 237 }
+{ k: 11, r: 21, inputs: 378, best: 388, long: 777, steps: 377 }
+{ k: 12, r: 12, inputs: 216, best: 227, long: 456, steps: 215 }
+{ k: 8, r: 32, inputs: 384, best: 391, long: 800, steps: 383 }
+{ k: 9, r: 32, inputs: 448, best: 456, long: 928, steps: 447 }
+Two complete traces per instance, negative controls and structural checks through k=110 passed.

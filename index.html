@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Overlap Trap · Greedy shortest superstrings</title>
+<meta name="description" content="Replay two legal greedy runs on the same 180 strings. One uses 187 characters. The other uses 375. Explore a proof checked by Lean 4.">
+<meta property="og:image" content="https://ae-hackathons.github.io/longest-overlap/cover.png">
+<link rel="stylesheet" href="style.css">
+<script defer src="engine.js"></script><script defer src="app.js"></script>
+</head><body>
+<header><nav><strong>Tiago de Gaspari</strong><a href="#proof">Proof</a><a href="paper.pdf">Paper</a><a href="talk.pdf">Slides</a><a href="https://github.com/ae-hackathons/longest-overlap">GitHub ↗</a></nav>
+<div class="hero"><div><p class="label">Algorithms / Shortest common superstring</p><h1>The Overlap Trap</h1>
+<p>Fit 180 strings into the shortest possible text. Always join the pair that shares the most letters at its ends. What happens when pairs tie?</p>
+<a class="cta" href="#lab">Compare two runs ↓</a></div><img src="cover.png" alt="Orange and cream paper tapes printed with overlapping strings"></div></header>
+<main>
+<section id="lab">
+<p class="label">01 / Try the construction</p>
+<h2>Same inputs, different ties</h2>
+<div class="controls"><label>Letters per string <select id="k"><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option><option>16</option></select></label>
+<label>Blocks <output id="rc">15</output> <input type="range" id="r" min="1" max="32" value="15"></label><button id="first">First above 2×</button></div>
+<div aria-live="polite"><p id="case"></p>
+<div class="row"><strong>Shortest</strong><div class="bar"><i id="opt"></i></div><b id="olen"></b></div>
+<div class="row"><strong>Long run</strong><div class="bar"><i id="bad"></i></div><b id="blen"></b></div>
+<p id="gap"></p></div>
+<details><summary>Inspect the inputs and both final strings</summary><div id="data"></div><button id="download">Download both traces (JSON)</button></details>
+</section>
+<section id="replay">
+<p class="label">02 / Check each merge</p>
+<h2>Did Greedy choose a longest match?</h2>
+<p>Greedy looks for the longest ending of one string that also starts another. Highlighted letters count once in the result. Step through a run or jump to a change in overlap.</p>
+<div class="controls"><select aria-label="Run" id="mode"><option value="long">Long run</option><option value="short">Shortest run</option></select>
+<button id="pair">Join the two cycles</button><button id="end">Last merge</button></div>
+<div id="trace">
+<div class="controls"><button id="prev" aria-label="Previous merge">←</button><input type="range" min="1" id="step" aria-label="Merge number"><button id="next" aria-label="Next merge">→</button><strong id="num"></strong></div>
+<div id="match"></div><p id="comment"></p>
+</div><p id="check"></p>
+</section>
+<section id="proof">
+<p class="label">03 / The proof</p>
+<h2>Why 187 is the minimum</h2>
+<p>Slide an eight-letter window across a line of text. Every step reveals at most one new string. To see 180 different strings, we need the first eight letters and 179 more. We build a 187-letter line whose windows are all different. Following them in order always saves seven letters per merge.</p>
+<h3>Where the extra letters come from</h3>
+<p>Each block has a letter of its own, starting with X in the first block. Its twelve windows can also follow two separate loops. Each loop closes by repeating seven letters. The loops have a longest match of just one letter once they close.</p>
+<pre> XABBCABBXABBCAB    15 letters
+               BBXABBXABBX    11 letters</pre>
+<p>Joining the loops saves one letter. That leaves 25 letters per block and no match between finished blocks. With 15 blocks we get 375. With more blocks the ratio approaches 25/12.</p>
+<h3>What remains open</h3>
+<p>For every fixed length from eight onward, our family gives a worst-case ratio of at least 37/18. The length-eight and length-nine bounds improve on specific earlier constructions. The exact worst ratios remain open. This is a statement about possible tie choices, with a growing alphabet.</p>
+<p>AI helped find the construction and formalize it. Lean checks the proof for any positive number of blocks. The browser independently checks the finite runs you select.</p>
+<div class="links"><a href="paper.pdf">Research paper</a><a href="talk.pdf">Talk</a><a href="https://github.com/ae-hackathons/longest-overlap/blob/main/Overlap.lean">Lean theorem</a><a href="https://docs.google.com/presentation/d/1HBZKQ39qh2l8LhxpPY6xAWuZrWXPzqIxpRau0SEffYE/edit?usp=drivesdk">ae.studio slides</a><a href="lean-proof.zip">Proof ZIP</a><a href="verification.txt">Build log</a><a href="https://github.com/ae-hackathons/longest-overlap/blob/main/REVIEW.md">Prior work</a></div>
+</section></main><footer>Tiago de Gaspari &nbsp; / &nbsp; Math Hackathon &nbsp; / &nbsp; 2026</footer>
+</body></html>

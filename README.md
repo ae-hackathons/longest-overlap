@@ -1,0 +1,51 @@
+# The Overlap Trap
+
+**The same 180 strings can take 187 letters or 375 when Greedy breaks ties differently.** Each merge in both runs uses a longest available overlap. The shortest run is provably optimal.
+
+[Replay both runs](https://ae-hackathons.github.io/longest-overlap/) · [Research paper](paper.pdf) · [Slides](talk.pdf) · [Lean results](Overlap.lean) · [Verification](verification.txt) · [Literature review](REVIEW.md)
+
+## The open problem
+
+The shortest common superstring problem asks for the shortest text containing every input as a contiguous substring. Greedy joins a pair with the largest suffix-to-prefix match, saving that many letters immediately. How expensive can that rule become when all inputs have the same length?
+
+Let ρₖ be the supremum of the output length divided by the optimum over all finite, nonempty sets of distinct length-k strings, all finite alphabets and all legal tie choices. The original factor-two conjecture was already refuted. The exact fixed-length ratios considered here remain open.
+
+## What we proved
+
+| Length | Earlier family [1] | Our lower bound | Inputs in our finite witness | Minimum | Long greedy run |
+|---|---:|---:|---:|---:|---:|
+| 8 | 37/18 | **25/12** | 180 | 187 | 375 |
+| 9 | 43/21 | **29/14** | 238 | 246 | 493 |
+
+[1] The earlier fractions are asymptotic claims in the [indexed manuscript, entries GS16 and GS23](https://ideosphere.ai/papers/greedy-scs). Its original URL redirects. See the [comparison and source limitations](REVIEW.md). The fractions come from arbitrarily many blocks. The finite examples illustrate strict failures of the factor-two bound.
+
+For any m ≥ 1, t ≥ 0 and r ≥ 1, set k = 4m + 4 + t, K = k − 1, N = 2k − 2m − 2. We construct rN inputs with optimal length rN + K and a legal greedy output of length r(2N + m). A different legal greedy run attains the minimum. The supremum is therefore at least 2 + m/N. Choosing m = floor(k/4) − 1 gives **ρₖ ≥ 37/18 for every k ≥ 8**. The alphabet grows by one symbol per block.
+
+A matching **restricted upper bound** explains the construction. Consider two closed walks sharing a length-K substring. The walks take p ≥ k and q ≥ ceil(k/2) steps. If they are joined to each other using their best overlap in either direction, the resulting length g satisfies 2g ≤ 3(p+q) + 2K. Our blocks maximize the cost per step within these constraints when k is 0 or 1 modulo 4. See [Ceiling.lean](Overlap/Ceiling.lean) and Section 4 of the paper. The bound leaves other constructions and interleavings open.
+
+## The proof at length eight
+
+Each block introduces one fresh letter. For the first block, use X. The short text starts with `ABBCABB`, then adds `XABBXABBCABB` for this block. Its twelve new windows can also be read as the windows of `XABBCABBXABBCAB` and `BBXABBXABBX`. Closing those two loops separately leaves a best overlap of one. Their join takes 15 + 11 − 1 = 25 letters. It ends in X, which never appears in another block. The short text adds twelve letters per block. Since all windows are distinct, no shorter text can contain them.
+
+## Reproduce
+
+Install Lean 4.35.0 through elan and use a modern Node.js release for the demo tests. No Mathlib, external proof oracle or JavaScript packages are needed.
+
+```sh
+./verify.sh
+node test.cjs
+python3 -m http.server 8000
+```
+
+Open [localhost](http://localhost:8000/) for the demo. The [standalone package](lean-proof.zip) contains the proof, paper and replay tests. The build script checks the axiom lists for fourteen results and scans the sources for proof escapes. Read the [local Indago record](INDAGO.md). The demo separately checks every ordered pair affected by each merge and confirms that all inputs occur in the result.
+
+## Formalization
+
+- [Windows](Overlap/Windows.lean) proves the counting bound and the rule for cutting a walk.
+- [Rule](Overlap/Rule.lean) defines legal greedy runs over lists up to permutation. Each join requires a bound on every pair in both directions.
+- [Words](Overlap/Words.lean), [Circuits](Overlap/Circuits.lean) and [Unique](Overlap/Unique.lean) define the words, permute their windows and prove distinctness.
+- [Bounds](Overlap/Bounds.lean) and [Play](Overlap/Play.lean) certify the remaining moves.
+- [Ceiling](Overlap/Ceiling.lean) bounds the best possible cost of an internal join.
+- [Overlap.lean](Overlap.lean) proves both greedy outcomes, exact optimality, general lower bounds and specific witnesses. The parameter d is m − 1. Lower bounds use rational comparisons by cross-multiplication.
+
+Tiago de Gaspari, December 2026. AI assisted the search, formalization and exposition. Research priority and the correspondence between the formal definitions and intended problem merit independent review.

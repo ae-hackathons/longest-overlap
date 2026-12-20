@@ -1,0 +1,137 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{00615B}
+\hypersetup{colorlinks=true,linkcolor=ink,urlcolor=ink,citecolor=ink,pdftitle={Two intersecting cycles for greedy shortest superstrings},pdfauthor={Tiago de Gaspari}}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newcommand{\opt}{\mathrm{OPT}}
+\newcommand{\ov}{\mathrm{ov}}
+\newcommand{\win}{\mathcal W}
+\newcommand{\src}[1]{\href{https://github.com/ae-hackathons/longest-overlap/blob/main/Overlap/#1.lean}{\texttt{#1.lean}}}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Two intersecting cycles for greedy\\[3pt] shortest superstrings\par}
+\vspace{12pt}
+Tiago de Gaspari\\
+{\small AI-assisted research note \quad 20 December 2026}
+\end{center}
+\begin{abstract}
+How large can the output of greedy overlap merging be when all input strings have the same length $k$? We give a family with two legal executions on the same input. One attains the optimum. The other gives lower bounds of $25/12$ at $k=8$ and $29/14$ at $k=9$ for the worst-case approximation ratio. For every $k\ge8$ the bound is at least $37/18$. We prove a matching obstruction for a restricted class of two-cycle constructions when $k\equiv0,1\pmod 4$. Lean 4 checks the family, exact lengths, legal executions, ratio bounds and the local obstruction.
+\end{abstract}
+\section{Question and results}
+A common superstring contains each input as a contiguous substring. Write $\opt(S)$ for the shortest possible length. The overlap $\ov(u,v)$ is the largest length of a suffix of $u$ equal to a prefix of $v$, possibly zero. Greedy picks an ordered pair of distinct live positions of maximum overlap, replacing the pair by their concatenation with the overlap written once. Define $\rho_k$ as the supremum of $|g|/\opt(S)$ over nonempty finite sets $S$ of length-$k$ strings and all legal greedy outputs $g$. The finite alphabet may vary. This worst-case convention matters when several pairs tie.
+
+\begin{thm}\label{family}
+Fix integers $m\ge1$, $t\ge0$, $r\ge1$. Put
+\[
+ k=4m+4+t,\quad K=k-1,\quad q=k-2m-2,\quad N=k+q.
+\]
+There are $rN$ distinct length-$k$ strings on $r+3$ symbols with
+\[
+ \opt=rN+K,\qquad |g|=r(2N+m).
+\]
+Both lengths are attainable by Greedy on this set. Thus $\rho_k\ge 2+m/N$.
+\end{thm}
+Choosing $m=\lfloor k/4\rfloor-1$ gives $0\le t\le3$ and $N=6m+6+2t\le18m$. The ratio exceeds two precisely when $rm>2K$ for this execution. The first crossing at length eight uses 180 inputs and gives $375>2\cdot187$. At length nine it uses 238 inputs and gives $493>2\cdot246$.
+
+The fixed-length problem remains open in general. Shibata \cite{shi} already refuted the classic factor-two conjecture. Our contribution concerns quantitative bounds for fixed lengths and the limitations of a particular construction.
+\newpage
+\section{One set of windows, two orders}
+Use three common letters $a,b,c$ and one fresh letter $x_i$ per block. Exponents mean repetition. Put
+\[
+ D=b^{m-1},\quad J=b^m,\quad A=aJ,\quad R=AJ,\quad Z=a^t,\quad H=ZRcR.
+\]
+Define $P_i=x_iH$ and $Q_i=x_iZR$. Then $|H|=K$, $|P_i|=k$, $|Q_i|=q$. For a word $w$, let $\win(w)$ be the list of all length-$k$ windows in order. Take every window of
+\[
+ M=H\, Q_1P_1\,Q_2P_2\cdots Q_rP_r.
+\]
+A walk starts at a word of length $K$. Each additional letter creates one length-$k$ window and moves the current vertex to the last $K$ letters. In particular, if $|v|=K$ then $\win(uvz)$ is the list $\win(uv)$ followed by $\win(vz)$. Cutting a closed walk at another vertex cyclically permutes its windows.
+
+\begin{lem}\label{split}
+The windows of $M$ are distinct. They can be reordered into the window lists of the following two words per block:
+\[
+ L_i=D P_i Q_i c A,\qquad T_i=J J Q_i Q_i x_i.
+\]
+\end{lem}
+\begin{proof}
+Each block returns to $H$. Drop the subscript and put $B=RQ$, of length $K$. Reading $HP$ passes through $B$ just before the final $cR$. At that vertex insert a traversal of $BQ$, which starts and ends at $B$. This gives $HQP$. Hence the two constituent walks have $k$ and $q$ edges. The first walk, cut at $D Q c A$, spells $L$. The second, cut one letter after the start of $B$, spells $T$. These identities follow by expanding $R=a b^{2m}$.
+
+The $k$ windows of $HP=HxH$ have their unique $x$ at different positions. Each also contains $c$. The $q$ windows of $BQ$ come from the periodic repetition of $Q$, whose period word contains $x$ exactly once. Since $k\ge q$, their first $x$ positions are distinct and none contains $c$. Different blocks have different private letters. This proves both assertions.
+\end{proof}
+A text of length $\ell\ge k$ has only $\ell-K$ starting positions. Thus any cover needs at least $rN+K$ letters, attained by $M$. Moreover Greedy can assemble the windows of $M$ in their natural order. Every join has overlap $K$. A larger overlap would include a length-$k$ window common to two live pieces, impossible because each piece uses a disjoint interval of distinct windows. The same argument allows Greedy to assemble the $2r$ separate words $L_i,T_i$ using only overlaps of length $K$.
+\newpage
+\section{The long execution}
+The two separated words have lengths $K+k$ and $K+q$. Closing both walks repeats two strings of length $K$. Only a small part of this duplication can be removed once Greedy has made these choices.
+\begin{lem}
+Greedy may merge each $L_i$ into its own $T_i$ with overlap $m$, then concatenate the finished blocks at zero overlap.
+\end{lem}
+\begin{proof}
+Every $L_i$ ends in $caJ$, and every $T_j$ starts with $JJ$ and contains no $c$. A match cannot include $c$, and a match of length $m+1$ would start with $a$ on one side and $b$ on the other. Hence $\ov(L_i,T_j)=m$.
+
+Conversely $T_i$ ends in $x_i$. A prefix of $L_i$ matching its suffix must stop before the first $c$ and end in $x_i$. The prefix before that $c$ is $DQ_i$, with just one $x_i$, so this reverse match has length at most $|D|+1=m$.
+
+Write $F_i$ for the merged word. Both $L_j$ and $F_j$ start with $D x_j$. For $i\ne j$, an overlap into either from $L_i$ stops within $D$, since $x_j$ is absent. Both $T_i$ and $F_i$ end in $x_i$, so they have zero overlap into any other block. These bounds persist after each internal merge. Finally a concatenation of finished blocks still ends in a private letter absent from every remaining block, and conversely. Thus all the proposed joins are legal.
+\end{proof}
+Each finished block contributes $N+2K-m=2N+m$ letters. This proves Theorem~\ref{family} upon letting $r$ grow. Equivalently, for any rational $p/s<(2N+m)/N$ with $p\ge0$ and $s>0$, choose $r=pK+1$ with $p,s$ integral. Then $r(s(2N+m)-pN)>pK$. This is the form verified in Lean.
+
+\subsection*{An eight-letter example}
+With $m=1$ and $t=0$, one private letter $x$ gives the two words
+\[
+ \mathtt{xabbcabbxabbcab}\qquad \mathtt{bbxabbxabbx}.
+\]
+They have $15$ and $11$ letters. They share a final-to-initial $\mathtt b$, giving $25$ letters after merging. The short text starts once with $\mathtt{abbcabb}$ and adds just $\mathtt{xabbxabbcabb}$ per block, changing $x$ each time. At 14 blocks the ratio is exactly two. The fifteenth block increases the long output by 25 and twice the optimum by 24.
+\newpage
+\section{A sharp restriction on two closed walks}
+A word $X$ spells a closed walk of $p$ steps if its length is $K+p$ and its first and last $K$ letters agree. We give a bound independent of the alphabet, the choice of cut and the internal structure of each walk.
+\begin{lem}\label{force}
+Let $X,Y$ spell closed walks of $p,q$ steps with a common length-$K$ substring. If $\lambda$ bounds their overlaps in both directions, then
+\[
+  2\lambda\ge 2K-p-q.
+\]
+\end{lem}
+\begin{proof}
+Write $X=uBv$ and $Y=wBz$ at occurrences of the common substring $B$. The walk $uBz$ starts with the base of $X$ and ends with the base of $Y$. The distance between these length-$K$ windows is $|u|+|z|$. They therefore agree on at least $K-|u|-|z|$ letters where they overlap. Closure makes this an available suffix-to-prefix match from $X$ to $Y$. In the reverse direction $wBv$ gives $K-|w|-|v|$. Adding gives the claim, even if one bound is negative.
+\end{proof}
+\begin{thm}\label{cap}
+Restrict each block to two such intersecting closed walks, with $p\ge k$ and $q\ge\lceil k/2\rceil$. Join them internally at a largest overlap in either direction. Let $n=p+q$ and $g$ be the resulting length. For $k=4m+4+t$ with $t\in\{0,1\}$,
+\[
+    \frac{g}{n}\le\frac{2N+m}{N}.
+\]
+The blocks in Theorem~\ref{family} attain equality.
+\end{thm}
+\begin{proof}
+Since $g=n+2K-\lambda$, Lemma~\ref{force} gives $2g\le3n+2K$. Here $N=k+\lceil k/2\rceil\le n$ and $3N+2K=2(2N+m)$. Our pair shares $B=RQ$, has $n=N$ and attains $\lambda=m$.
+\end{proof}
+When the steps across blocks represent distinct inputs and each pair is joined internally before combining blocks, the final length is at most the sum of these costs. The optimum is at least the number of inputs plus $K$. Thus the limiting ratios are sharp in this class. Other cycle lengths, more cycles, or different interleavings remain outside the bound.
+
+For $t=2,3$, Lemma~\ref{force} still forces $\lambda\ge m$ for our step counts. This gives optimal cuts for those counts without asserting optimality over other counts.
+\newpage
+\section{Comparisons and verification}
+Chukhin et al.~\cite{ck,merged} use cycles of lengths $k$ and $k-3$ with one letter of overlap, giving $\rho_k\ge2$ for $k\ge6$. We shorten the second cycle to $k-2m-2$ and control the resulting overlap by the two runs of $b$'s. The net excess over twice the number of inputs is $m$ per block. Shibata's original three-cycle argument \cite{shi} gives stronger bounds than ours for many larger even lengths. The unrestricted problem allows inputs of varying lengths and has different bounds \cite{merged}.
+
+\begin{center}
+\begin{tabular}{crrrr}
+\toprule
+$k$ & Earlier family \cite{ksl} & This family & Earlier input count & Our input count\\
+\midrule
+8 & $37/18$ & $25/12$ & 252 & 180\\
+9 & $43/21$ & $29/14$ & 336 & 238\\
+\bottomrule
+\end{tabular}
+\end{center}
+The fractions compare limiting lower bounds. Counts compare particular finite witnesses above two. The differences in bounds are $1/36$ and $1/42$. The earlier manuscript \cite{ksl} distinguishes its prose generalizations from its finite Lean certificates. Our comparison uses its indexed results, entries GS13, GS16, GS20 and GS23. Its original landing page now redirects. We have not independently audited its code. We make no claim of priority, minimal witness size or an exact unrestricted value.
+
+\subsection*{Formal scope and reproduction}
+The \href{https://github.com/ae-hackathons/longest-overlap}{project} uses Lean 4.35.0 and its standard library. Run \texttt{./verify.sh} in the repository. The parameter $d$ in Lean is $m-1$. \src{Windows} proves the counting bound. \src{Rule} defines legal runs and proves the first merge phase. \src{Circuits} and \src{Unique} prove the window permutation and distinctness. \src{Bounds} and \src{Play} verify the remaining moves. \src{Ceiling} proves the local bound $gN\le(2N+m)n$. The aggregation across restricted blocks above is ordinary summation. \href{https://github.com/ae-hackathons/longest-overlap/blob/main/Overlap.lean}{\texttt{Overlap.lean}} proves the two executions and rational lower bounds. The browser replay is a separate numerical check. AI assisted the search, proofs, code and exposition. Independent review is welcome.
+
+\begin{thebibliography}{4}\small
+\bibitem{ck} N. Chukhin, A. S. Kulikov, I. Mihajlin and A. Smal. \emph{The Greedy Superstring Algorithm Achieves Ratio 2 for Strings of Length 6 Already}. \href{https://arxiv.org/abs/2608.20018}{arXiv:2608.20018}, 2026.
+\bibitem{shi} H. Shibata. \emph{Disproving the Greedy Superstring Conjecture}. \href{https://arxiv.org/abs/2609.01365v1}{arXiv:2609.01365v1}, 2026.
+\bibitem{merged} N. Chukhin et al. \emph{The Greedy Superstring Conjecture Is False}. \href{https://arxiv.org/abs/2609.01365v2}{arXiv:2609.01365v2}, 2026, especially Sections 5 and 6.
+\bibitem{ksl} Machina Mathematica, Korea Superintelligence Labs. \href{https://ideosphere.ai/papers/greedy-scs}{\emph{The greedy superstring ratio at small string lengths}}, version 2, September 2026.
+\end{thebibliography}
+\end{document}

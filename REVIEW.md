@@ -1,0 +1,13 @@
+# Literature and scope
+
+Reviewed 20 December 2026. We searched the terms greedy superstring conjecture, equal or fixed length, ρ₈, ρ₉, small string lengths, 37/18 and 25/12, and followed the relevant preprints and indexed results.
+
+- [Chukhin, Kulikov, Mihajlin and Smal, August 2026](https://arxiv.org/abs/2608.20018) and [Chukhin et al., November 2026, Theorem 6.1](https://arxiv.org/pdf/2609.01365v2#page=33) give a lower bound of two for every k ≥ 6. Their two cycles have lengths k and k − 3 and share a vertex. Our second cycle has length k − 2m − 2. Its shorter period saves inputs while only costing an overlap of m. We retain the common vertex, private symbol and counting ideas.
+- [Shibata, September 2026, original version](https://arxiv.org/abs/2609.01365v1) already disproved the long-standing conjecture. His three-cycle construction gives (9k + 2)/(4k + 4) for even k ≥ 10. It gives 23/11 at ten, stronger than our 33/16. The [merged November paper](https://arxiv.org/abs/2609.01365) treats the more general variable-length setting as well. Its stronger unrestricted lower bound does not imply the same ratio at length eight.
+- [Machina Mathematica, Korea Superintelligence Labs, version 2](https://ideosphere.ai/papers/greedy-scs), *The greedy superstring ratio at small string lengths*, indexed September 2026, already gives failures at 8, 9 and 11. We could inspect the indexed abstract and results ledger. The direct landing page redirected to Betabet during review. We could not verify the underlying PDF or Lean dossier independently. The indexed version 2 file fingerprint begins `9dc1ebccbbae6927`. Its GS13 and GS20 report 252 and 336 inputs at 8 and 9, with (optimal, greedy) lengths (259, 519) and (344, 689). GS16 and GS23 give prose family bounds 37/18 and 43/21. GS27 reports 52/25 for length 11, stronger than our 37/18 there.
+
+## Assessment
+
+The results improve the two specific limiting ratios above by 1/36 and 1/42. Both finite examples are smaller than those reported in the ledger. Neither comparison proves minimality or historical priority. The proof scales to unbounded block counts and gives a uniform guarantee of bad executions for every length from eight onward.
+
+The two-loop limitation is local. The upper bound applies when each intersecting pair is merged internally at its largest overlap, with the length restrictions in the paper. For disjoint input sets assigned to such blocks, summing the local bounds gives the global bound within this class. The unrestricted ρ₈ and ρ₉ could be higher. This work gives no resolution at k = 7, no fixed-alphabet asymptotic claim and no prediction of typical performance.
