@@ -10,7 +10,8 @@ After building with the stable toolchain, set CHECKER to the absolute path of th
 modules=(Overlap.Windows Overlap.Rule Overlap.Words Overlap.Bounds Overlap.Circuits Overlap.Ceiling Overlap.Play Overlap.Unique Overlap)
 args=()
 for m in "${modules[@]}"; do
-  args+=("$m=$PWD/.lake/build/lib/lean/${m//./\/}.olean")
+  part=$(printf '%s' "$m" | tr . /)
+  args+=("$m=$PWD/.lake/build/lib/lean/$part.olean")
 done
 LEAN_PATH="" lean -Dlinter.deprecated=false --run "$CHECKER" "${args[@]}" > local-replay.json
 ```
