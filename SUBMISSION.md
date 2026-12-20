@@ -1,13 +1,14 @@
 # The Overlap Trap — How Greedy Can More Than Double the Length
 
-The same 180 eight-letter strings fit in 187 letters or take 375. Both runs always choose the longest available overlap. Only the tie choices change.
+The same 180 eight-letter strings fit in 187 letters or take 375. Both runs always choose a longest overlap. Only the tie choices change.
 
-We used AI to find a family that raises earlier lower bounds for the greedy shortest superstring problem to 25/12 at length eight and 29/14 at length nine. Lean verifies both runs, the exact optimum and a matching limit for a restricted class of two-loop constructions. The general worst-case ratios remain open.
+With AI, we improved earlier lower bounds for greedy shortest superstrings to 25/12 at length eight and 29/14 at length nine. Lean verifies both runs, the optimum and a matching limit for a restricted class of two-loop constructions. The exact general ratios remain open.
 
-Replay every merge in the demo. The paper, slides and Lean proof are linked there.
+Replay the merges and see the paper, slides and proof in the demo.
 
 ## Project links
 
+- [Math Hackathon entry](https://www.agencyhackathon.com/h/math-hackathon/p/cmxwhu36w0057p6326tercxmg)
 - [Live presentation and demo](https://ae-hackathons.github.io/longest-overlap/)
 - [Repository](https://github.com/ae-hackathons/longest-overlap)
 - [Paper](https://ae-hackathons.github.io/longest-overlap/paper.pdf)
