@@ -1,8 +1,14 @@
 # The Overlap Trap
 
-**The same 180 strings can take 187 letters or 375 when Greedy breaks ties differently.** Each merge in both runs uses a longest available overlap. The shortest run is provably optimal.
+**The same 180 strings can take 187 letters or 375 when Greedy breaks ties differently.** Each merge in both runs uses a longest available overlap. Lean proves that these are the shortest and longest possible greedy runs on this input.
 
-[Replay both runs](https://ae-hackathons.github.io/longest-overlap/) · [Research paper](paper.pdf) · [Slides](talk.pdf) · [Lean results](Overlap.lean) · [Verification](verification.txt) · [Literature review](REVIEW.md)
+[Replay both runs](https://ae-hackathons.github.io/longest-overlap/) · [Research paper](paper.pdf) · [Slides](talk.pdf) · [Length-eight results](LengthEight.lean) · [Verification](verification-eight.txt) · [Literature review](REVIEW.md)
+
+## Length-eight follow-up
+
+[The proof notes](LENGTH-EIGHT.md) and [standalone Lean package](length-eight-proof.zip) give the exact worst greedy length for every block count with arbitrary tie-breaking, a matching supremum of 25/12 on a structured input class, and necessary conditions for any larger unrestricted ratio. The [shared-cycle proof](SHARED-CYCLES.md) adds packing and cover bounds for multiple loops and a separate computer-assisted result for mixed lengths. The unrestricted exact value remains open in this work. Run `./verify-eight.sh` to reproduce [the checks](verification-eight.txt).
+
+[Try the three-loop example](https://ae-hackathons.github.io/longest-overlap/#shared). Greedy can use 38 letters for 18 inputs that fit in 25. This disproves a proposed shortcut that compares greedy length to the number of inputs. The ratio against the true minimum is 1.52.
 
 ## The open problem
 
@@ -33,11 +39,13 @@ Install Lean 4.35.0 through elan and use a modern Node.js release for the demo t
 
 ```sh
 ./verify.sh
+./verify-eight.sh
+python3 experiments8/audit_stars.py
 node test.cjs
 python3 -m http.server 8000
 ```
 
-Open [localhost](http://localhost:8000/) for the demo. The [standalone package](lean-proof.zip) contains the proof, paper and replay tests. The build script checks the axiom lists for fourteen results and scans the sources for proof escapes. Read the [local Indago record](INDAGO.md). The demo separately checks every ordered pair affected by each merge and confirms that all inputs occur in the result.
+Open [localhost](http://localhost:8000/) for the demo. The [standalone package](lean-proof.zip) contains the proof, paper and replay tests. The two build scripts check the dependencies of 14 original and 52 length-eight results. Python 3.10 or later runs the separate mixed-length check. The general mixed-length proof in Lean still takes an explicit local coverage hypothesis. Read the [local Indago record](INDAGO.md). The demo separately checks every ordered pair affected by each merge and confirms that all inputs occur in the result.
 
 ## Formalization
 

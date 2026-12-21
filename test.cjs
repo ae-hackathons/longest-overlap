@@ -22,3 +22,12 @@ for(let k=8;k<=110;k++){
   assert.equal(m.N,2*k-2*m.m-2);
 }
 console.log("Two complete traces per instance, negative controls and structural checks through k=110 passed.");
+const shared=require('./engine.js').sharedExample();
+assert.deepEqual([shared.input.length,shared.best.length,shared.worst.length],[18,25,38]);
+assert.deepEqual(shared.longStats.map(x=>x.max),[...Array(15).fill(7),1,0]);
+assert.equal(shared.shortStats.length,17);
+for(const [word,offset,start] of [[shared.four,3,5],[shared.six,5,7]]){
+  assert.equal(word.slice(offset,offset+7),shared.host.slice(start,start+7));
+}
+assert(12*shared.worst.length>25*shared.input.length && 12*shared.worst.length<25*shared.best.length);
+console.log("Shared host: 18 windows, 17 legal joins on each route, shortest 25, greedy example 38.");

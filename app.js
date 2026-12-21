@@ -36,6 +36,8 @@ function rebuild(){
   const k=+el("k").value,r=+el("r").value;model=build(k,r);
   const a=model.best.length,b=model.worst.length,d=b-2*a;
   put("rc",r);put("case",model.input.length+" distinct strings of "+k+" letters each. Each block adds "+model.N+" inputs.");
+  put("upperLabel",k===8?"Longest":"Long run");
+  put("extent",k===8?"Lean proves these are the shortest and longest possible runs on this input.":"The long run shows what is possible. We have not proved it is the longest for this input length.");
   put("olen",a);put("blen",b);
   const scale=Math.max(b,2*a);
   el("opt").style.width=(100*a/scale)+"%";el("bad").style.width=(100*b/scale)+"%";
@@ -59,3 +61,35 @@ el("download").onclick=()=>{
   link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);
 };
 rebuild();
+
+const example=sharedExample();
+function selectContact(shorter) {
+  const name=shorter?"four":"six", piece=example[name], offset=shorter?3:5;
+  const vertex=piece.slice(offset,offset+7), at=example.host.indexOf(vertex);
+  for (const key of ["four","six"]) el(key).setAttribute("aria-pressed",key===name);
+  function highlight(key,s,i) {
+    const mark=document.createElement("mark");
+    mark.textContent=s.slice(i,i+7);
+    el(key).replaceChildren(s.slice(0,i),mark,s.slice(i+7));
+  }
+  highlight("host",example.host,at);
+  highlight("leaf",piece,offset);
+  put("which",shorter?"Four-step loop":"Six-step loop");
+  put("site","They share "+vertex+", starting at letter "+(at+1)+" of the host. A shared stretch inside a word can’t always be used at a join.");
+}
+function compareExample(useOpt) {
+  el("inputs").setAttribute("aria-pressed",!useOpt);
+  el("minimum").setAttribute("aria-pressed",useOpt);
+  const g=example.worst.length,d=useOpt?example.best.length:example.input.length;
+  put("fraction",g+" ÷ "+d+" ≈ "+(g/d).toFixed(4)+(12*g>25*d?" > ":" < ")+"25/12");
+  put("lesson",useOpt?"This is the actual ratio. Any text containing 18 different eight-letter inputs needs at least 25 letters, and the shorter run achieves it.":"This shortcut overstates the ratio. It counts inputs and leaves out the seven extra letters even the shortest text needs.");
+}
+for (const name of ["four","six"]) el(name).onclick=()=>selectContact(name==="four");
+for (const name of ["inputs","minimum"]) el(name).onclick=()=>compareExample(name==="minimum");
+selectContact(true);
+compareExample(true);
+for (const [name,w] of [["Shortest",example.best],["Greedy example",example.worst]]) {
+  const code=document.createElement("code");code.textContent=w;
+  el("exampleOutputs").append(name+" ("+w.length+" letters)",code);
+}
+el("exampleOutputs").append("Both runs cover all 18 inputs. All 17 joins in each run use a longest available match. The longer run saves seven letters on each of its first 15 joins, then one and zero.");

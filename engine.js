@@ -67,3 +67,24 @@ function audit(model,steps,expected){
   return stats;
 }
 if(typeof module!=="undefined")module.exports={build,trace,audit,overlap};
+
+// ExampleStar.lean uses the alphabet B=0, C=1, D=2, H=3.
+function sharedExample() {
+  const host = "DCBCHCBCDCBCHCB", four = "BCDCBCDCBCD", six = "DCBCHCDCBCHCD";
+  const best = "CBCDCBCDCBCHCDCBCHCBCDCBC";
+  const windows = w => Array.from({length:w.length-7}, (_,i)=>w.slice(i,i+8));
+  const input = [host,four,six].flatMap(windows);
+  const model = {k:8,best,input,windows};
+  const steps = [];
+  function merge(a,b,n) {
+    const result = a+b.slice(n);
+    steps.push({a,b,n,result});
+    return result;
+  }
+  for (const w of [host,four,six]) windows(w).reduceRight((b,a)=>merge(a,b,7));
+  const worst = merge(merge(four,host,1),six,0);
+  const longStats = audit(model,steps,worst);
+  const shortStats = audit(model,trace(model,true),best);
+  return {...model,host,four,six,worst,steps,longStats,shortStats};
+}
+if(typeof module!=="undefined")module.exports.sharedExample=sharedExample;

@@ -29,3 +29,11 @@ pre,#trace{border:1px solid var(--line);padding:24px;border-radius:9px;backgroun
 mark{background:#ffba89;color:#59270e}#comment{margin:0}#check{color:#026959;font-size:17px}
 footer{font-size:15px;padding-block:25px 46px}
 @media(max-width:760px){nav,.hero,main,footer{padding-inline:20px}nav{gap:14px;font-size:14px;height:62px}nav strong{font-size:0}nav strong:before{content:"TdG";font-size:16px}.hero{grid-template-columns:1fr;position:relative;padding-block:38px}.hero img{display:none}.hero p:not(.label){font-size:19px}section{padding:32px 0}.row{grid-template-columns:77px 1fr 48px;gap:6px;font-size:15px}.row b{font-size:18px}#trace{padding:14px}.controls{gap:14px}#num{width:100%}#match code,pre{font-size:16px}.label{font-size:12px}body{font-size:17px}}
+.jump{margin-left:20px;font-size:17px;display:inline-block}
+.contact{margin-block:24px;background:#fffdf6;border:1px solid var(--line);padding:20px 26px;border-radius:9px}
+.contact small{display:block;color:#466360}.contact code{font-size:clamp(20px,4.7vw,34px);letter-spacing:.08em;margin-bottom:12px}
+.contact p{margin-bottom:0}#fraction{font-weight:700;font-size:clamp(21px,4vw,36px);line-height:1.2;margin-bottom:0}
+#exampleOutputs code{overflow-wrap:anywhere;margin-bottom:14px}
+button[aria-pressed=true]{background:var(--ink);color:white}
+#extent{font-size:.95em}.links a{margin-bottom:6px}
+@media(max-width:560px){.jump{margin:12px 0 0;display:block}.contact{padding:16px}.controls button{font-size:14px;padding:10px}.controls{gap:10px}}

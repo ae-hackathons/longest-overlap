@@ -1,0 +1,202 @@
+Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+✔ [2/47] Built Overlap.Windows (616ms)
+✔ [3/47] Built Overlap.Rule (449ms)
+✔ [4/47] Built Overlap.Words (503ms)
+✔ [5/47] Built Overlap.Bounds (605ms)
+✔ [6/47] Built Overlap.Circuits (610ms)
+✔ [7/47] Built Overlap.Play (563ms)
+✔ [8/47] Built Overlap.Unique (638ms)
+✔ [9/47] Built Overlap.Ceiling (752ms)
+ℹ [10/47] Built Overlap (585ms)
+info: Overlap.lean:125:0: 'Overlap.uniform_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Overlap.lean:126:0: 'Overlap.ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Overlap.lean:127:0: 'Overlap.bound8' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Overlap.lean:128:0: 'Overlap.bound9' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Overlap.lean:129:0: 'Overlap.family' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Overlap.lean:130:0: 'Overlap.every_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Overlap.lean:131:0: 'Overlap.eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Overlap.lean:132:0: 'Overlap.nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Overlap.lean:133:0: 'Overlap.forced_overlap' depends on axioms: [propext, Quot.sound]
+info: Overlap.lean:134:0: 'Overlap.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Overlap.lean:135:0: 'Overlap.realizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Overlap.lean:136:0: 'Overlap.ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Overlap.lean:137:0: 'Overlap.ceiling8' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Overlap.lean:138:0: 'Overlap.ceiling9' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [11/47] Built LengthEight.Credit (721ms)
+✔ [12/47] Built LengthEight.StarTable (4.2s)
+✔ [13/47] Built LengthEight.Interleaving (529ms)
+✔ [14/47] Built LengthEight.Markers (723ms)
+✔ [15/47] Built LengthEight.Reduction (526ms)
+✔ [16/47] Built LengthEight.Balance (509ms)
+✔ [17/47] Built LengthEight.Pattern (712ms)
+✔ [18/47] Built LengthEight.Rings (1.7s)
+✔ [19/47] Built LengthEight.Allocation (533ms)
+✔ [20/47] Built LengthEight.Family8 (780ms)
+✔ [21/47] Built LengthEight.Supremum (424ms)
+✔ [22/47] Built LengthEight.Potential (426ms)
+✔ [23/47] Built LengthEight.ExitCost (650ms)
+✔ [24/47] Built LengthEight.Dual (931ms)
+✔ [25/47] Built LengthEight.Hybrid (620ms)
+✔ [26/47] Built LengthEight.Obstruction (463ms)
+✔ [27/47] Built LengthEight.Comparison (460ms)
+✔ [28/47] Built LengthEight.Structure8 (411ms)
+✔ [29/47] Built LengthEight.Contacts (609ms)
+✔ [30/47] Built LengthEight.Spacing (514ms)
+✔ [31/47] Built LengthEight.Packing (541ms)
+✔ [32/47] Built LengthEight.FourSlots (742ms)
+✔ [33/47] Built LengthEight.Shared (492ms)
+✔ [34/47] Built LengthEight.Round (1.5s)
+✔ [35/47] Built LengthEight.Tiny (582ms)
+✔ [36/47] Built LengthEight.Arcs (1.6s)
+✔ [37/47] Built LengthEight.Rim (643ms)
+✔ [38/47] Built LengthEight.Forest (582ms)
+✔ [39/47] Built LengthEight.Decision (531ms)
+✔ [40/47] Built LengthEight.Mixed (1.6s)
+✔ [41/47] Built LengthEight.Host (633ms)
+✔ [42/47] Built LengthEight.ExampleStar (568ms)
+✔ [43/47] Built LengthEight.Levels (567ms)
+✔ [44/47] Built LengthEight.Separated (457ms)
+✔ [45/47] Built LengthEight.Uniform (586ms)
+ℹ [46/47] Built LengthEight (364ms)
+info: LengthEight.lean:2:0: 'Overlap.ledger' depends on axioms: [propext, Quot.sound]
+info: LengthEight.lean:3:0: 'Overlap.paired_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LengthEight.lean:4:0: 'Overlap.six_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LengthEight.lean:5:0: 'Overlap.exact_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LengthEight.lean:6:0: 'Overlap.girth_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LengthEight.lean:7:0: 'Overlap.necessary_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LengthEight.lean:8:0: 'Overlap.Eight.family_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LengthEight.lean:9:0: 'Overlap.Eight.fifteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LengthEight.lean:10:0: 'Overlap.Eight.palette_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LengthEight.lean:11:0: 'Overlap.Eight.unrestricted_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LengthEight.lean:12:0: 'Overlap.exit_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LengthEight.lean:13:0: 'Overlap.open_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LengthEight.lean:14:0: 'Overlap.universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LengthEight.lean:15:0: 'Overlap.combined' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LengthEight.lean:16:0: 'Overlap.hybrid_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LengthEight.lean:17:0: 'Overlap.necessary_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LengthEight.lean:18:0: 'Overlap.structured_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LengthEight.lean:19:0: 'Overlap.structured_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LengthEight.lean:20:0: 'Overlap.sharper_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LengthEight.lean:21:0: 'Overlap.comparison' depends on axioms: [propext, Quot.sound]
+info: LengthEight.lean:22:0: 'Overlap.eleven_fourths' depends on axioms: [propext, Quot.sound]
+info: LengthEight.lean:23:0: 'Overlap.Stars.near' depends on axioms: [propext, Quot.sound]
+info: LengthEight.lean:24:0: 'Overlap.Stars.spaced' depends on axioms: [propext, Quot.sound]
+info: LengthEight.lean:25:0: 'Overlap.Stars.four_slots' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LengthEight.lean:26:0: 'Overlap.Stars.round_star' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LengthEight.lean:27:0: 'Overlap.Stars.two_stars' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LengthEight.lean:28:0: 'Overlap.Stars.tiny' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LengthEight.lean:29:0: 'Overlap.Stars.two_tiny' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LengthEight.lean:30:0: 'Overlap.Stars.seven_attachments' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LengthEight.lean:31:0: 'Overlap.Stars.required_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LengthEight.lean:32:0: 'Overlap.Stars.small_host' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LengthEight.lean:33:0: 'Overlap.Stars.long_funded' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LengthEight.lean:34:0: 'Overlap.Stars.protected_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LengthEight.lean:35:0: 'Overlap.Stars.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LengthEight.lean:36:0: 'Overlap.Stars.table_ok' does not depend on any axioms
+info: LengthEight.lean:37:0: 'Overlap.Stars.entry_ok' depends on axioms: [propext, Quot.sound]
+info: LengthEight.lean:38:0: 'Overlap.Stars.Mixed.priced' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LengthEight.lean:39:0: 'Overlap.Stars.Mixed.from_receipts' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LengthEight.lean:40:0: 'Overlap.Stars.Mixed.two_mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LengthEight.lean:41:0: 'Overlap.Stars.all_lengths' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LengthEight.lean:42:0: 'Overlap.Stars.mixed_funded' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LengthEight.lean:43:0: 'Overlap.Stars.ExampleStar.local_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LengthEight.lean:44:0: 'Overlap.Stars.multilevel' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LengthEight.lean:45:0: 'Overlap.Stars.separated_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LengthEight.lean:46:0: 'Overlap.Stars.separated_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LengthEight.lean:47:0: 'Overlap.Stars.required_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LengthEight.lean:48:0: 'Overlap.Stars.separated_groups' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LengthEight.lean:49:0: 'Overlap.Stars.occupancy' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LengthEight.lean:50:0: 'Overlap.Stars.uniform_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LengthEight.lean:51:0: 'Overlap.Stars.packed' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LengthEight.lean:52:0: 'Overlap.Stars.many_hosts' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LengthEight.lean:53:0: 'Overlap.Stars.dense' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (47 jobs).
+'Overlap.ledger' depends on axioms: [propext, Quot.sound]
+'Overlap.paired_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Overlap.six_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Overlap.exact_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Overlap.girth_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Overlap.necessary_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Overlap.Eight.family_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Overlap.Eight.fifteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Overlap.Eight.palette_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Overlap.Eight.unrestricted_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Overlap.exit_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Overlap.open_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Overlap.universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Overlap.combined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Overlap.hybrid_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Overlap.necessary_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Overlap.structured_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Overlap.structured_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Overlap.sharper_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Overlap.comparison' depends on axioms: [propext, Quot.sound]
+'Overlap.eleven_fourths' depends on axioms: [propext, Quot.sound]
+'Overlap.Stars.near' depends on axioms: [propext, Quot.sound]
+'Overlap.Stars.spaced' depends on axioms: [propext, Quot.sound]
+'Overlap.Stars.four_slots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Overlap.Stars.round_star' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Overlap.Stars.two_stars' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Overlap.Stars.tiny' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Overlap.Stars.two_tiny' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Overlap.Stars.seven_attachments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Overlap.Stars.required_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Overlap.Stars.small_host' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Overlap.Stars.long_funded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Overlap.Stars.protected_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Overlap.Stars.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Overlap.Stars.table_ok' does not depend on any axioms
+'Overlap.Stars.entry_ok' depends on axioms: [propext, Quot.sound]
+'Overlap.Stars.Mixed.priced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Overlap.Stars.Mixed.from_receipts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Overlap.Stars.Mixed.two_mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Overlap.Stars.all_lengths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Overlap.Stars.mixed_funded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Overlap.Stars.ExampleStar.local_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Overlap.Stars.multilevel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Overlap.Stars.separated_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Overlap.Stars.separated_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Overlap.Stars.required_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Overlap.Stars.separated_groups' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Overlap.Stars.occupancy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Overlap.Stars.uniform_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Overlap.Stars.packed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Overlap.Stars.many_hosts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Overlap.Stars.dense' depends on axioms: [propext, Classical.choice, Quot.sound]
+All 52 length-eight checks passed.
+Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+ℹ [10/11] Replayed Overlap
+info: Overlap.lean:125:0: 'Overlap.uniform_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Overlap.lean:126:0: 'Overlap.ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Overlap.lean:127:0: 'Overlap.bound8' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Overlap.lean:128:0: 'Overlap.bound9' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Overlap.lean:129:0: 'Overlap.family' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Overlap.lean:130:0: 'Overlap.every_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Overlap.lean:131:0: 'Overlap.eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Overlap.lean:132:0: 'Overlap.nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Overlap.lean:133:0: 'Overlap.forced_overlap' depends on axioms: [propext, Quot.sound]
+info: Overlap.lean:134:0: 'Overlap.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Overlap.lean:135:0: 'Overlap.realizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Overlap.lean:136:0: 'Overlap.ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Overlap.lean:137:0: 'Overlap.ceiling8' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Overlap.lean:138:0: 'Overlap.ceiling9' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (11 jobs).
+'Overlap.uniform_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Overlap.ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Overlap.bound8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Overlap.bound9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Overlap.family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Overlap.every_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Overlap.eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Overlap.nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Overlap.forced_overlap' depends on axioms: [propext, Quot.sound]
+'Overlap.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Overlap.realizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Overlap.ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Overlap.ceiling8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Overlap.ceiling9' depends on axioms: [propext, Classical.choice, Quot.sound]
+All fourteen checks passed.
+site choices [(), (1,), (2,), (3,), (4,), (5,), (6,), (4, 5), (4, 6), (5, 6)]
+potentials 2922 rows 7432 {'decorated blocks': 10468, 'positive demands': 8406, 'branches checked': 1302046}
+All table rows reconstructed and checked.
+45 modules, 317 theorems, zero rejections, zero kernel errors.

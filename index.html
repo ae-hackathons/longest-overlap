@@ -2,15 +2,15 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Overlap Trap · Greedy shortest superstrings</title>
-<meta name="description" content="Replay two legal greedy runs on the same 180 strings. One uses 187 characters. The other uses 375. Explore a proof checked by Lean 4.">
+<meta name="description" content="Replay two legal greedy runs on the same 180 strings. One uses 187 characters. The other uses 375. Lean proves these are the shortest and longest possible runs on this input.">
 <meta property="og:image" content="https://ae-hackathons.github.io/longest-overlap/cover.png">
-<link rel="stylesheet" href="style.css">
-<script defer src="engine.js"></script><script defer src="app.js"></script>
+<link rel="stylesheet" href="style.css?v=2">
+<script defer src="engine.js?v=2"></script><script defer src="app.js?v=2"></script>
 </head><body>
 <header><nav><strong>Tiago de Gaspari</strong><a href="#proof">Proof</a><a href="paper.pdf">Paper</a><a href="talk.pdf">Slides</a><a href="https://github.com/ae-hackathons/longest-overlap">GitHub ↗</a></nav>
 <div class="hero"><div><p class="label">Algorithms / Shortest common superstring</p><h1>The Overlap Trap</h1>
 <p>Fit 180 strings into the shortest possible text. Always join the pair that shares the most letters at its ends. What happens when pairs tie?</p>
-<a class="cta" href="#lab">Compare two runs ↓</a></div><img src="cover.png" alt="Orange and cream paper tapes printed with overlapping strings"></div></header>
+<a class="cta" href="#lab">Compare two runs ↓</a> <a class="jump" href="#shared">Explore shared loops</a></div><img src="cover.png" alt="Orange and cream paper tapes printed with overlapping strings"></div></header>
 <main>
 <section id="lab">
 <p class="label">01 / Try the construction</p>
@@ -19,8 +19,8 @@
 <label>Blocks <output id="rc">15</output> <input type="range" id="r" min="1" max="32" value="15"></label><button id="first">First above 2×</button></div>
 <div aria-live="polite"><p id="case"></p>
 <div class="row"><strong>Shortest</strong><div class="bar"><i id="opt"></i></div><b id="olen"></b></div>
-<div class="row"><strong>Long run</strong><div class="bar"><i id="bad"></i></div><b id="blen"></b></div>
-<p id="gap"></p></div>
+<div class="row"><strong id="upperLabel">Longest</strong><div class="bar"><i id="bad"></i></div><b id="blen"></b></div>
+<p id="gap"></p><p id="extent"></p></div>
 <details><summary>Inspect the inputs and both final strings</summary><div id="data"></div><button id="download">Download both traces (JSON)</button></details>
 </section>
 <section id="replay">
@@ -43,9 +43,41 @@
 <pre> XABBCABBXABBCAB    15 letters
                BBXABBXABBX    11 letters</pre>
 <p>Joining the loops saves one letter. That leaves 25 letters per block and no match between finished blocks. With 15 blocks we get 375. With more blocks the ratio approaches 25/12.</p>
+<h3>Could worse ties give more than 375 letters?</h3>
+<p>No. For this family of eight-letter inputs, Lean proves that the shortest and longest possible runs on <em>r</em> blocks use exactly 12<em>r</em> + 7 and 25<em>r</em> letters. The upper bound holds even when Greedy joins pieces from different blocks early. <a href="https://github.com/ae-hackathons/longest-overlap/blob/main/LengthEight/Family8.lean">Read the proof of both extremes</a>.</p>
+</section>
+<section id="shared">
+<p class="label">04 / Try the three-loop example</p>
+<h2>Two short loops share a longer one</h2>
+<p>After 15 joins, 18 eight-letter inputs have become three pieces. Each starts and ends with the same seven letters. Pick a short loop to see where it touches the longer one, called the host.</p>
+<div class="controls" role="group" aria-label="Choose a short loop"><button id="four" aria-pressed="true">Four-step loop</button><button id="six" aria-pressed="false">Six-step loop</button></div>
+<div class="contact" aria-live="polite">
+<small>Host · eight steps</small><code id="host"></code>
+<small id="which"></small><code id="leaf"></code>
+<p id="site"></p></div>
+<h3>Why the comparison matters</h3>
+<p>Greedy joins the four-step loop to the host by sharing a single D. It adds the six-step loop with no overlap. That gives 38 letters. Try changing the denominator below.</p>
+<div class="controls" role="group" aria-label="Choose the denominator"><button id="inputs" aria-pressed="false">Input count</button><button id="minimum" aria-pressed="true">Shortest length</button></div>
+<div aria-live="polite"><p id="fraction"></p><p id="lesson"></p></div>
+<details><summary>Inspect both outputs and the merge checks</summary><div id="exampleOutputs"></div></details>
+<p><a href="https://github.com/ae-hackathons/longest-overlap/blob/main/LengthEight/ExampleStar.lean">Read the Lean proof for these 18 inputs</a></p>
+</section>
+<section id="results">
+<p class="label">05 / What the proof establishes</p>
+<h2>Where 25/12 is exact</h2>
+<p>We proved a sharp limit for a class of eight-letter inputs. The test looks at every way the inputs can fit together after all seven-letter matches. It counts forced overlaps and how much space the shortest text needs between groups. In this class, Greedy never exceeds 25/12 times the minimum. Our family comes arbitrarily close.</p>
+<h3>Why short loops need space</h3>
+<p>Two different four-step loops must start at least four positions apart on a host. If they were closer, they would share four consecutive letters. Both repeat every four steps, so they would share an entire eight-letter input. Each input belongs to only one loop.</p>
+<p>This spacing argument also works with many hosts. Suppose each takes at least seven steps and all the short loops on each host have the same length, from one to six steps. An average of at least 4.2 short loops per host suffices for the 25/12 bound. Different hosts can use different lengths.</p>
 <h3>What remains open</h3>
-<p>For every fixed length from eight onward, our family gives a worst-case ratio of at least 37/18. The length-eight and length-nine bounds improve on specific earlier constructions. The exact worst ratios remain open. This is a statement about possible tie choices, with a growing alphabet.</p>
-<p>AI helped find the construction and formalize it. Lean checks the proof for any positive number of blocks. The browser independently checks the finite runs you select.</p>
-<div class="links"><a href="paper.pdf">Research paper</a><a href="talk.pdf">Talk</a><a href="https://github.com/ae-hackathons/longest-overlap/blob/main/Overlap.lean">Lean theorem</a><a href="https://docs.google.com/presentation/d/1HBZKQ39qh2l8LhxpPY6xAWuZrWXPzqIxpRau0SEffYE/edit?usp=drivesdk">ae.studio slides</a><a href="lean-proof.zip">Proof ZIP</a><a href="verification.txt">Build log</a><a href="https://github.com/ae-hackathons/longest-overlap/blob/main/REVIEW.md">Prior work</a></div>
+<p><strong>Can any set of eight-letter inputs beat 25/12?</strong> Many small hosts that touch one another and paths that end away from their starting point remain possible obstacles.</p>
+<p>For one host of at least six steps with any mix of one- to six-step loops, a separate Python program checks 10,468 local patterns. Lean verifies the arithmetic of all 7,432 table rows and how their bounds add up. Proving in Lean that the table covers every possible arrangement remains unfinished.</p>
+<p>At length nine, our construction gives a lower bound of 29/14. At every fixed length from eight onward it gives at least 37/18. Each new block uses a fresh symbol.</p>
+</section>
+<section id="resources">
+<p class="label">06 / Research materials</p>
+<h2>Read and verify the results</h2>
+<p>AI assisted the search and formalization. A local replay of 317 theorem declarations across 45 modules found no kernel errors. The browser checks each selected run independently.</p>
+<div class="links"><a href="paper.pdf">Paper (PDF)</a><a href="talk.pdf">Slides (PDF)</a><a href="https://github.com/ae-hackathons/longest-overlap">GitHub repository</a><a href="https://github.com/ae-hackathons/longest-overlap/blob/main/LengthEight/Separated.lean">Exact theorem</a><a href="https://github.com/ae-hackathons/longest-overlap/blob/main/SHARED-CYCLES.md">Proof guide</a><a href="https://github.com/ae-hackathons/longest-overlap/blob/main/experiments8/audit_stars.py">Python checker</a><a href="length-eight-proof.zip">Lean proof ZIP</a><a href="lean-proof.zip">Full project ZIP</a><a href="verification-eight.txt">Verification log</a><a href="https://github.com/ae-hackathons/longest-overlap/blob/main/REVIEW.md">Prior work</a><a href="https://docs.google.com/presentation/d/1HBZKQ39qh2l8LhxpPY6xAWuZrWXPzqIxpRau0SEffYE/edit?usp=drivesdk">ae.studio slides</a><a href="https://drive.google.com/file/d/1bN7a_IUi1F2gvfE0IOCww6l0Cu1g9EmG/view?usp=drivesdk">ae.studio paper</a><a href="https://www.agencyhackathon.com/h/math-hackathon/p/cmxwhu36w0057p6326tercxmg">Hackathon entry</a></div>
 </section></main><footer>Tiago de Gaspari &nbsp; / &nbsp; Math Hackathon &nbsp; / &nbsp; 2026</footer>
 </body></html>

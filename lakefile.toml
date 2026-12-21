@@ -1,6 +1,9 @@
 name = "LongestOverlap"
-defaultTargets = ["Overlap"]
+defaultTargets = ["Overlap", "LengthEight"]
 [leanOptions]
 autoImplicit = false
 [[lean_lib]]
 name = "Overlap"
+
+[[lean_lib]]
+name = "LengthEight"

@@ -4,23 +4,24 @@
 \usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,xcolor}
 \usepackage{hyperref}
 \definecolor{ink}{HTML}{00615B}
-\hypersetup{colorlinks=true,linkcolor=ink,urlcolor=ink,citecolor=ink,pdftitle={Two intersecting cycles for greedy shortest superstrings},pdfauthor={Tiago de Gaspari}}
+\hypersetup{colorlinks=true,linkcolor=ink,urlcolor=ink,citecolor=ink,pdftitle={Shared cycles and greedy shortest superstrings},pdfauthor={Tiago de Gaspari}}
 \newtheorem{thm}{Theorem}
 \newtheorem{lem}[thm]{Lemma}
 \newcommand{\opt}{\mathrm{OPT}}
 \newcommand{\ov}{\mathrm{ov}}
 \newcommand{\win}{\mathcal W}
 \newcommand{\src}[1]{\href{https://github.com/ae-hackathons/longest-overlap/blob/main/Overlap/#1.lean}{\texttt{#1.lean}}}
+\newcommand{\eightfile}[1]{\href{https://github.com/ae-hackathons/longest-overlap/blob/main/LengthEight/#1.lean}{\texttt{#1.lean}}}
 \raggedbottom
 \begin{document}
 \begin{center}
-{\LARGE\bfseries Two intersecting cycles for greedy\\[3pt] shortest superstrings\par}
+{\LARGE\bfseries Shared cycles and greedy\\[3pt] shortest superstrings\par}
 \vspace{12pt}
 Tiago de Gaspari\\
-{\small AI-assisted research note \quad 20 December 2026}
+{\small AI-assisted research note \quad Revised 21 December 2026}
 \end{center}
 \begin{abstract}
-How large can the output of greedy overlap merging be when all input strings have the same length $k$? We give a family with two legal executions on the same input. One attains the optimum. The other gives lower bounds of $25/12$ at $k=8$ and $29/14$ at $k=9$ for the worst-case approximation ratio. For every $k\ge8$ the bound is at least $37/18$. We prove a matching obstruction for a restricted class of two-cycle constructions when $k\equiv0,1\pmod 4$. Lean 4 checks the family, exact lengths, legal executions, ratio bounds and the local obstruction.
+How large can the output of greedy overlap merging be when all input strings have the same length $k$? We give a family with two legal executions on the same input. One attains the optimum. The other gives lower bounds of $25/12$ at $k=8$ and $29/14$ at $k=9$ for the worst-case approximation ratio. For every $k\ge8$ the bound is at least $37/18$. We prove a matching obstruction for a restricted class of two-cycle constructions when $k\equiv0,1\pmod 4$. At length eight, Lean 4 proves that the displayed long execution is worst over all tie orders on this family. We obtain the exact supremum $25/12$ on a broader structural class. A separate mixed-cycle argument uses an external enumeration. The unrestricted value remains unresolved.
 \end{abstract}
 \section{Question and results}
 A common superstring contains each input as a contiguous substring. Write $\opt(S)$ for the shortest possible length. The overlap $\ov(u,v)$ is the largest length of a suffix of $u$ equal to a prefix of $v$, possibly zero. Greedy picks an ordered pair of distinct live positions of maximum overlap, replacing the pair by their concatenation with the overlap written once. Define $\rho_k$ as the supremum of $|g|/\opt(S)$ over nonempty finite sets $S$ of length-$k$ strings and all legal greedy outputs $g$. The finite alphabet may vary. This worst-case convention matters when several pairs tie.
@@ -38,7 +39,7 @@ Both lengths are attainable by Greedy on this set. Thus $\rho_k\ge 2+m/N$.
 \end{thm}
 Choosing $m=\lfloor k/4\rfloor-1$ gives $0\le t\le3$ and $N=6m+6+2t\le18m$. The ratio exceeds two precisely when $rm>2K$ for this execution. The first crossing at length eight uses 180 inputs and gives $375>2\cdot187$. At length nine it uses 238 inputs and gives $493>2\cdot246$.
 
-The fixed-length problem remains open in general. Shibata \cite{shi} already refuted the classic factor-two conjecture. Our contribution concerns quantitative bounds for fixed lengths and the limitations of a particular construction.
+The fixed-length problem remains open in general. Shibata \cite{shi} already refuted the classic factor-two conjecture. We study fixed lengths and the effects of tie choices.
 \newpage
 \section{One set of windows, two orders}
 Use three common letters $a,b,c$ and one fresh letter $x_i$ per block. Exponents mean repetition. Put
@@ -110,8 +111,92 @@ When the steps across blocks represent distinct inputs and each pair is joined i
 
 For $t=2,3$, Lemma~\ref{force} still forces $\lambda\ge m$ for our step counts. This gives optimal cuts for those counts without asserting optimality over other counts.
 \newpage
+\section{Every tie order at length eight}
+We now fix $k=8$. Write $n$ for the number of distinct inputs, $G$ for a greedy output length and $O$ for the optimum. Our first question is whether some unexpected choice of ties can do worse on the very same family.
+\begin{thm}\label{exactfam}
+For every $r\ge1$, the minimum and maximum greedy lengths on the $12r$ inputs of Theorem~\ref{family} with $m=1,t=0$ are exactly $12r+7$ and $25r$. In particular the maximum on the 180-input instance is 375.
+\end{thm}
+\begin{proof}
+We give the accounting argument, with the finite checks detailed in the linked Lean sources. Regard each input as an edge from its first seven letters to its last seven. Until no seven-letter join remains, every live word spells a trail, and the trails partition the edges. A longer overlap would duplicate an edge. Conversely every partition into trails can be assembled along the prescribed trails in this phase. Call the list at the end of the phase a residual list. In our family each vertex has equal in- and out-degree. Thus any trail ending at a different vertex from its start would admit another seven-letter join. All residual pieces are closed.
+
+For each piece $a$, record the later overlaps $l_a,r_a$ used at its two ends, with zero for an unused end. Put $s_a=l_a+r_a$. The sum of the $s_a$ is twice the total later saving. For distinct pieces,
+\[
+ \ov(a,b)\le\max\{r_a,l_b,\min(l_a,r_b)\}.
+\]
+Indeed, while the relevant ends remain free on distinct words, the original overlap remains available. If the other two ends join the words to each other first, both of those ends receive at least that overlap. Reversing the merge sequence formalizes this argument in \eightfile{Credit}. Adding the reverse bound gives $\ov(a,b)+\ov(b,a)\le s_a+s_b$.
+
+In our family, \eightfile{Pattern} and \eightfile{Rings} check the possible initial windows of a closed piece. Below ten steps only four and eight occur. Each such piece passes through the seven-letter vertex $B$ of its block from Lemma~\ref{split}. A four-step piece and an eight-step piece of the same block therefore receive at least two units of savings together by the two directions in Lemma~\ref{force}.
+
+For each block set $z$ to the largest shortfall $\max(0,2-s_a)$ among its four-step pieces, or zero if none exist. Give each of the four edges of the short cycle weight $72+6z$ and each of the eight other edges weight $42-3z$. The total is 624. A four-step piece receives $4(72+6z)$ and an eight-step piece gets $8(42-3z)$. Adding $24s_a$ gives at least 336 in each case. Longer pieces have at least ten edges, each worth at least 36. Thus for $c$ pieces and later savings $S$ we have $336c\le624r+48S$. Hence $G=12r+7c-S\le25r$. Theorem~\ref{family} supplies both attaining runs. See \eightfile{Allocation} and \eightfile{Family8}.
+\end{proof}
+\newpage
+\section{Several cycles sharing a host}
+Choose one closed trail of $p$ steps as a host. A short closed trail of $q$ steps, $1\le q\le6$, attaches to it if they share a seven-letter vertex. Choose one such occurrence on the host, with start position in $\{0,\ldots,p-1\}$. A step moves one letter along the cyclic spelling. Different attachments can also meet each other.
+
+\begin{lem}\label{spacing}
+Two attachments of the same length $q$ have cyclic distance at least $8-q$ in both directions between chosen starts.
+\end{lem}
+\begin{proof}
+At distance $d<8-q$ the shared part of the two marked vertices has at least $q$ letters. In a closed $q$-step trail the first seven letters recur starting at offset $q$, so the entire spelling follows the periodic repetition of its first $q$ letters. Aligning the common $q$ letters therefore aligns a full eight-letter window. The two trails would use the same input edge. The argument works across the wrap by continuing the periodic host spelling.
+\end{proof}
+\begin{thm}\label{many}
+Suppose a residual list consists of $h$ hosts of at least seven steps each and $T$ attachments. Within a host all attachments have one length, which may differ between hosts. Then $n\ge8T$ and
+\[
+ 12G+175+20T+13(n-8T)\le25O+84h.
+\]
+In particular $5T\ge21h$ suffices for $12G+175\le25O$, even when subsequent merges cross groups.
+\end{thm}
+\begin{proof}
+For a host with $t$ attachments, Lemma~\ref{spacing} gives $p\ge(8-q)t$ by summing successive cyclic gaps. The cases $t=0,1$ follow from $p\ge7$. Including the attached edges gives $p+qt\ge8t$. Sum over hosts. At the end of the first phase the total length is $n+7(h+T)$, and later merges only shorten it. Substitute $G\le n+7(h+T)$ and $O\ge n+7$. See \eightfile{Uniform}.
+\end{proof}
+\subsection*{When lengths differ}
+A piece of $p$ steps contributes $84-13p-6s_a$ to $12G-25n$. Two attachments of lengths $q,u$ at the same or adjacent sites satisfy $q+u+s_a+s_b\ge14$. Align the shared letters as in Lemma~\ref{force}, shifting one start by the site distance. The two directional lower bounds change by opposite amounts. The cut choices at the boundary are proved in \eightfile{Contacts}.
+
+For lengths four through six, any four consecutive sites contribute at most 51 from attachments. The spacing bound permits at most one four, two fives and two sixes. With total savings at most two, any two starts are separated by at least two, leaving at most two attachments. With savings three or four, at most two lengths from four and five combined fit, and at most two sixes. With savings at least five the only possible excess requires all five attachments. Then each two-site half has a five and a six, forcing at least six savings in total. See \eightfile{FourSlots}.
+\newpage
+\section{How groups combine}
+Summing the four-site estimate around a host of $p\ge4$ steps counts each attachment four times. Including the host gives a contribution of at most $84-p/4$. Thus two such groups together contribute at most 168, within the 175 available from $O\ge n+7$. Hosts of at least 336 steps each contribute at most zero. These arguments impose no further tie rule.
+
+\begin{lem}\label{levels}
+For each $j=1,\dots,7$, label the input edges so that a directed overlap of length at least $8-j$ forces equal labels at level $j$. If $c_j$ distinct labels occur at that level, then
+\[
+ O\ge n+\sum_{j=1}^7 c_j .
+\]
+\end{lem}
+\begin{proof}
+Read a cover from left to right. Remove each required word on its first occurrence. If its label disappears from the remaining words at level $j$, the next required word starts at least $j+1$ positions later. Otherwise the overlap would preserve that label. At most one label disappears per level at a step, so the largest disappearing level pays for all disappearances at that step in addition to the one position needed for the word itself. With no disappearance, one position suffices. The last word supplies eight positions, enough for all seven levels. Sum over the first occurrences. See \eightfile{Levels}.
+\end{proof}
+For example, if inputs in distinct groups overlap by at most three letters, levels one through four can label each input by group. This supplies 100 units per group in $25(O-n)$, covering any number of the four-to-six-step groups above.
+
+\begin{thm}\label{sep}
+The supremum at length eight is $25/12$ on the input class \texttt{Separated} defined in \eightfile{Separated}.
+\end{thm}
+\begin{proof}
+The class tests every residual decomposition. One option is a partition with a certificate from \eightfile{Forest}. Its rules bound $12G-25n$ by a sum $b$ of group bounds, allowing permutations. The test requires $b\le175$ or $b\le25\sum c_j$ for valid labels. Either implies $12G\le25O$. The other option is the earlier structural test in \eightfile{Structure8}, excluding certain short open trails and requiring the closed trails to meet a pairing, length or edge-weight criterion. The theorem \texttt{combined} in \eightfile{Hybrid} gives $12G+126\le25O$ in that case. Every member of Theorem~\ref{exactfam} passes the edge-weight test. Taking $r$ arbitrarily large proves the matching lower bound.
+\end{proof}
+\paragraph{Why an input count alone can fail.}
+Take the eight-letter windows of \texttt{DCBCHCBCDCBCHCB}, \texttt{BCDCBCDCBCD} and \texttt{DCBCHCDCBCHCD}. Join the second word to the first at one letter, then append the third at zero. Here $n=18$, $G=38$ and $O=25$. Thus $12G>25n$ but $G/O=1.52$. The full run and optimum are checked in \eightfile{ExampleStar}.
+\newpage
+\section{Mixed lengths on a single host}
+\paragraph{Scope.}
+For $p\ge6$ and attachments of lengths one through six, the following computer-assisted argument gives $12G+1\le25O$. The proof for $p=6,7$ is entirely in \eightfile{Host}. For larger $p$ the Lean result takes the hypothesis \texttt{LocalCoverage} from \eightfile{Mixed}. We explain the external verification of that hypothesis here. No result in Theorems~\ref{exactfam}, \ref{many} or \ref{sep} requires it.
+
+\paragraph{Reducing the alphabet.}
+Read 16 successive letters of the cyclic host, indexed from zero. Consider attachment starts at sites 1 through 8. The two padding letters let us compare with every host edge immediately before or after these vertices. At a site $i$ with attachment length $q$, identify positions $i+j$ and $i+j+q$ for $0\le j<7-q$. Assign distinct symbols to the resulting equivalence classes. Every actual realization is a further identification of those symbols.
+
+The first $q$ letters at $i$ now determine the periodic attachment and its $q$ cyclic windows. Reject a repeated attachment edge or a match with a host edge in the segment. Identifying more symbols cannot undo these collisions. This also justifies pruning partial blocks. By Lemma~\ref{spacing}, each site has a subset of the six possible lengths. Testing all subsets and extending surviving prefixes gives 10,468 decorated blocks. Encoding a site by its least length, or zero if empty, yields 7,432 patterns.
+
+\paragraph{Checking the saving.}
+The common initial and final seven letters of an attachment must be one of the $q$ cyclic phases of the base. At any choice of phases, the sum of the two directional overlaps between a pair of such endpoints is a lower bound on $s_a+s_b$. Matching letters remain equal under further identifications. A matching of disjoint pairs therefore bounds the total saving from below. For each pattern, the \href{https://github.com/ae-hackathons/longest-overlap/blob/main/experiments8/audit_stars.py}{Python checker} verifies a cap $C$ on the contribution of its attachments. It enumerates phases, stopping a branch when a matching already proves the cap. The run checked 1,302,046 branches. It separately reconstructed all 7,432 rows.
+
+\paragraph{Adding the bounds.}
+Each row carries potentials $U,V$ for the seven-digit prefix and suffix of its pattern. The checker verifies consistency on 2,922 states. Lean verifies $9C+U\le920+V$ for every row in \eightfile{StarTable}. The potentials cancel around the host. Each attachment appears eight times. Hence their total contribution is at most $920p/72=115p/9$. Adding the host gives at most $84-2p/9$, below 175. Lean proves this summation conditional on the local rows being applicable.
+
+\paragraph{Open cases.}
+Many small hosts can meet without separation, and short open trails can escape the closed-trail estimates. Neither the restricted supremum nor the mixed-length computation decides whether $\rho_8=25/12$. The \href{https://github.com/ae-hackathons/longest-overlap/blob/main/LENGTH-EIGHT.md}{supplement} gives a separate deduction of $\rho_8\le11/4$ using two external bounds. Lean verifies the implication from those bounds only.
+\newpage
 \section{Comparisons and verification}
-Chukhin et al.~\cite{ck,merged} use cycles of lengths $k$ and $k-3$ with one letter of overlap, giving $\rho_k\ge2$ for $k\ge6$. We shorten the second cycle to $k-2m-2$ and control the resulting overlap by the two runs of $b$'s. The net excess over twice the number of inputs is $m$ per block. Shibata's original three-cycle argument \cite{shi} gives stronger bounds than ours for many larger even lengths. The unrestricted problem allows inputs of varying lengths and has different bounds \cite{merged}.
+Chukhin et al.~\cite{ck,merged} use cycles of lengths $k$ and $k-3$ with one letter of overlap, giving $\rho_k\ge2$ for $k\ge6$. We shorten the second cycle to $k-2m-2$ and control the resulting overlap by the two runs of $b$'s. The net excess over twice the number of inputs is $m$ per block. Shibata's original three-cycle argument \cite{shi} gives stronger bounds than ours for many larger even lengths. The variable-length problem allows inputs of different sizes and has different bounds \cite{merged}.
 
 \begin{center}
 \begin{tabular}{crrrr}
@@ -123,10 +208,10 @@ $k$ & Earlier family \cite{ksl} & This family & Earlier input count & Our input 
 \bottomrule
 \end{tabular}
 \end{center}
-The fractions compare limiting lower bounds. Counts compare particular finite witnesses above two. The differences in bounds are $1/36$ and $1/42$. The earlier manuscript \cite{ksl} distinguishes its prose generalizations from its finite Lean certificates. Our comparison uses its indexed results, entries GS13, GS16, GS20 and GS23. Its original landing page now redirects. We have not independently audited its code. We make no claim of priority, minimal witness size or an exact unrestricted value.
+The fractions compare limiting lower bounds. Counts compare particular finite witnesses above two. The differences in bounds are $1/36$ and $1/42$. The earlier manuscript \cite{ksl} distinguishes its prose generalizations from its finite Lean certificates. Our comparison uses its indexed results, entries GS13, GS16, GS20 and GS23. Its landing page redirected during our review. We have not independently audited its code. We make no claim of priority, minimal witness size or an exact unrestricted value.
 
 \subsection*{Formal scope and reproduction}
-The \href{https://github.com/ae-hackathons/longest-overlap}{project} uses Lean 4.35.0 and its standard library. Run \texttt{./verify.sh} in the repository. The parameter $d$ in Lean is $m-1$. \src{Windows} proves the counting bound. \src{Rule} defines legal runs and proves the first merge phase. \src{Circuits} and \src{Unique} prove the window permutation and distinctness. \src{Bounds} and \src{Play} verify the remaining moves. \src{Ceiling} proves the local bound $gN\le(2N+m)n$. The aggregation across restricted blocks above is ordinary summation. \href{https://github.com/ae-hackathons/longest-overlap/blob/main/Overlap.lean}{\texttt{Overlap.lean}} proves the two executions and rational lower bounds. The browser replay is a separate numerical check. AI assisted the search, proofs, code and exposition. Independent review is welcome.
+The \href{https://github.com/ae-hackathons/longest-overlap}{project} uses Lean 4.35.0 and its standard library. Run \texttt{./verify.sh} and \texttt{./verify-eight.sh}. A local Indago replay checked 317 theorem declarations in 45 modules. The mixed-case enumeration runs separately with \texttt{python3 experiments8/audit\_stars.py}. The parameter $d$ in Lean is $m-1$. \src{Windows} proves the counting bound. \src{Rule} defines legal runs and proves the first merge phase. \src{Circuits} and \src{Unique} prove the window permutation and distinctness. \src{Bounds} and \src{Play} verify the remaining moves. \src{Ceiling} proves the local bound $gN\le(2N+m)n$. The aggregation across restricted blocks above is ordinary summation. \href{https://github.com/ae-hackathons/longest-overlap/blob/main/Overlap.lean}{\texttt{Overlap.lean}} proves the two executions and rational lower bounds. The browser replay is a separate numerical check. AI assisted the search, proofs, code and exposition. Independent review is welcome.
 
 \begin{thebibliography}{4}\small
 \bibitem{ck} N. Chukhin, A. S. Kulikov, I. Mihajlin and A. Smal. \emph{The Greedy Superstring Algorithm Achieves Ratio 2 for Strings of Length 6 Already}. \href{https://arxiv.org/abs/2608.20018}{arXiv:2608.20018}, 2026.
