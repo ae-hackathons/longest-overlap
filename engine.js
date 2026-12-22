@@ -88,3 +88,17 @@ function sharedExample() {
   return {...model,host,four,six,worst,steps,longStats,shortStats};
 }
 if(typeof module!=="undefined")module.exports.sharedExample=sharedExample;
+
+// Enumerate orders of the original words. These need not be Greedy runs.
+function pairOrders(){
+  const inputs=["ABCDABCD","CDABCDAB","EFGHEFGH","GHEFGHEF"];
+  function paths(left) {
+    return left.length ? left.flatMap((x,i)=>paths(left.filter((_,j)=>i!==j)).map(rest=>[x,...rest])) : [[]];
+  }
+  return paths(inputs).map(words=>{
+    const matches=words.slice(1).map((y,i)=>overlap(words[i],y));
+    const text=words.reduce((s,w,i)=>s+w.slice(i?matches[i-1]:0),"");
+    return {words,matches,text};
+  });
+}
+if(typeof module!=="undefined") module.exports.pairOrders=pairOrders;

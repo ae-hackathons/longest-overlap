@@ -2,7 +2,7 @@
 
 ## Length-eight extension
 
-On 21 December 2026 a clean extraction of the [proof package](length-eight-proof.zip) passed both verification scripts. The [local replay](verification-eight.txt) checked 317 theorem declarations in 45 modules with zero rejections and zero kernel errors. After running both scripts, use `python3 replay-eight.py /absolute/path/to/Check.lean` with the checker linked below.
+On 22 December 2026 a clean extraction of the [proof package](length-eight-proof.zip) passed both verification scripts. The [local replay](verification-eight.txt) checked 797 theorem declarations in 123 modules with zero rejections and zero kernel errors. After running both scripts, use `python3 replay-eight.py /absolute/path/to/Check.lean` with the checker linked below.
 
 The separate Python checker regenerated 7,432 table rows. The [proof guide](SHARED-CYCLES.md) identifies the unformalized coverage argument. A successful replay of a conditional theorem leaves its hypotheses in place.
 

@@ -1,6 +1,6 @@
 # How far can longest-overlap Greedy go at length eight?
 
-**The exact unrestricted supremum remains unresolved here.** The exact conclusion is 25/12 on the class below and on the broader class in [Shared cycles](SHARED-CYCLES.md). The old construction now has a matching upper bound for every tie order. The work also gives a necessary condition on any input beating 25/12. No claim of priority is made.
+**The exact unrestricted supremum remains unresolved here.** The exact conclusion is 25/12 on the class below and on the broader classes in [Shared cycles](SHARED-CYCLES.md), [Touching hosts](TOUCHING.md), [Shared fives and open trails](EXCHANGE.md) and [Repeated overlaps](PASSAGES.md) and [Optimal order](ORDER.md). The old construction now has a matching upper bound for every tie order. The work also gives a necessary condition on any input beating 25/12. No claim of priority is made.
 
 ## What changed
 
@@ -63,7 +63,7 @@ For distinct inputs of length k ≥ 2, o ≤ k − 1 and w ≥ 1. Thus k(o − w
 
 ## Reproduce locally
 
-With Lean 4.35.0, run `./verify-eight.sh`. No Mathlib dependency is required. The script builds the proof and checks 52 axiom lists, including the explicitly conditional comparison. The only listed axioms are standard Lean axioms. The original `./verify.sh` checks the earlier results.
+With Lean 4.35.0, run `./verify-eight.sh`. No Mathlib dependency is required. The script builds the proof and checks 323 axiom lists, including the explicitly conditional comparison. The only listed axioms are standard Lean axioms. The original `./verify.sh` checks the earlier results.
 
 An optional second pass uses `python3 replay-eight.py /absolute/path/to/Check.lean` with [Indago's checker at 5411ece](https://github.com/ae-hackathons/indago/blob/5411ece1c63b38e4ed3aba070a323145e93eec06/backend/proofaudit/checks/lean/Check.lean). See [the replay log](verification-eight.txt) for the module and theorem counts. This checks the formal declarations. It supplies no external mathematical review.
 

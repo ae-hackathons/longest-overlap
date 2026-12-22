@@ -37,3 +37,12 @@ footer{font-size:15px;padding-block:25px 46px}
 button[aria-pressed=true]{background:var(--ink);color:white}
 #extent{font-size:.95em}.links a{margin-bottom:6px}
 @media(max-width:560px){.jump{margin:12px 0 0;display:block}.contact{padding:16px}.controls button{font-size:14px;padding:10px}.controls{gap:10px}}
+.hero img{border-radius:0;display:block;mask-image:radial-gradient(ellipse 74% 74%,#000 64%,transparent 97%)}
+#pathWords,#pathOutput{font:600 clamp(12px,2.8vw,24px)/1.55 ui-monospace,monospace;white-space:pre;letter-spacing:0}
+#pathOutput{border-top:1px solid var(--line);padding-top:9px;margin-top:8px;color:#026959}
+#orderTotal{font-size:clamp(20px,3.5vw,32px);margin:18px 0 0;line-height:1.25;display:block}
+#orderNum{text-align:center;min-width:110px;font-size:16px}
+#orderReason{margin:8px 0 0}
+#order .controls{gap:9px}
+@media(max-width:760px){.hero{gap:15px;padding-top:25px}.hero img{max-width:260px;justify-self:center}.hero h1{font-size:clamp(36px,10.6vw,60px)}#pathWords,#pathOutput{font-size:clamp(10px,4vw,21px)}.pathPaper{padding:12px}}
+@media(max-width:370px){#pathWords,#pathOutput{font-size:3.7vw}nav{gap:8px}}

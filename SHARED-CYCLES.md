@@ -1,6 +1,10 @@
 # When several short cycles meet a longer one
 
+[The next proof](EXCHANGE.md) removes the private-letter requirement for a family of five-step attachments. It also gives results for other host lengths and a test on short open trails.
+
 **Status.** The unrestricted length-eight supremum is still undecided here. The exact value on the class `Separated` below is **25/12**, proved in Lean. A separate computer-assisted argument excludes every single host of at least six steps with any mixture of attached cycles of one through six steps. Its finite enumeration and the reduction to that enumeration have not been fully formalized in Lean.
+
+The [touching-host follow-up](TOUCHING.md) handles unbounded connected groups with four- and six-step attachments, plus three patterns with a private letter and a five-step attachment. It extends the input class covered by the exact result.
 
 ## What is being bounded?
 

@@ -3,14 +3,18 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Overlap Trap · Greedy shortest superstrings</title>
 <meta name="description" content="Replay two legal greedy runs on the same 180 strings. One uses 187 characters. The other uses 375. Lean proves these are the shortest and longest possible runs on this input.">
-<meta property="og:image" content="https://ae-hackathons.github.io/longest-overlap/cover.png">
-<link rel="stylesheet" href="style.css?v=2">
-<script defer src="engine.js?v=2"></script><script defer src="app.js?v=2"></script>
+<meta property="og:title" content="The Overlap Trap">
+<meta property="og:description" content="The same 180 strings can take 187 or 375 letters. Replay both runs and see which overlaps can coexist in a shortest string.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image:alt" content="The Overlap Trap. Two paper tapes printed with ABCDABCD and CDABCDAB.">
+<meta property="og:image" content="https://ae-hackathons.github.io/longest-overlap/banner.png?v=3">
+<link rel="stylesheet" href="style.css?v=3">
+<script defer src="engine.js?v=3"></script><script defer src="app.js?v=3"></script>
 </head><body>
 <header><nav><strong>Tiago de Gaspari</strong><a href="#proof">Proof</a><a href="paper.pdf">Paper</a><a href="talk.pdf">Slides</a><a href="https://github.com/ae-hackathons/longest-overlap">GitHub ↗</a></nav>
 <div class="hero"><div><p class="label">Algorithms / Shortest common superstring</p><h1>The Overlap Trap</h1>
-<p>Fit 180 strings into the shortest possible text. Always join the pair that shares the most letters at its ends. What happens when pairs tie?</p>
-<a class="cta" href="#lab">Compare two runs ↓</a> <a class="jump" href="#shared">Explore shared loops</a></div><img src="cover.png" alt="Orange and cream paper tapes printed with overlapping strings"></div></header>
+<p>The same 180 strings fit in 187 letters. Greedy can use 375. How can breaking ties more than double the length?</p>
+<a class="cta" href="#lab">Compare two runs ↓</a> <a class="jump" href="#order">Try all 24 orders</a></div><img src="cover.png" alt="Two paper tapes show the words ABCDABCD and CDABCDAB"></div></header>
 <main>
 <section id="lab">
 <p class="label">01 / Try the construction</p>
@@ -62,22 +66,41 @@
 <details><summary>Inspect both outputs and the merge checks</summary><div id="exampleOutputs"></div></details>
 <p><a href="https://github.com/ae-hackathons/longest-overlap/blob/main/LengthEight/ExampleStar.lean">Read the Lean proof for these 18 inputs</a></p>
 </section>
+<section id="order">
+<p class="label">05 / Try every order</p>
+<h2>Which matches can fit together?</h2>
+<p>The two words on the cover share six letters in either direction. Once you place each word once, you can use only one of those matches. Add a second pair with different letters and try all 24 orders.</p>
+<div class="controls"><button id="groupPairs">Group the pairs</button><button id="splitPairs">Alternate pairs</button></div>
+<div class="contact pathPaper" aria-live="polite">
+<small>Each highlighted letter lines up with the word above it.</small>
+<div id="pathWords"></div><div id="pathOutput"></div>
+<strong id="orderTotal"></strong><p id="orderReason"></p></div>
+<div class="controls"><button id="pathPrev" aria-label="Previous order">← Back</button><output id="orderNum"></output><button id="pathNext" aria-label="Next order">Next →</button></div>
+<p>These are all possible orders of the four words. Greedy must take an available six-letter match first. For any number of such pairs, each with its own alphabet, <a href="https://github.com/ae-hackathons/longest-overlap/blob/main/LengthEight/PairGreedy.lean">Lean proves that every Greedy run is optimal</a> and uses ten letters per pair.</p>
+</section>
 <section id="results">
-<p class="label">05 / What the proof establishes</p>
+<p class="label">06 / What the proof establishes</p>
 <h2>Where 25/12 is exact</h2>
 <p>We proved a sharp limit for a class of eight-letter inputs. The test looks at every way the inputs can fit together after all seven-letter matches. It counts forced overlaps and how much space the shortest text needs between groups. In this class, Greedy never exceeds 25/12 times the minimum. Our family comes arbitrarily close.</p>
 <h3>Why short loops need space</h3>
 <p>Two different four-step loops must start at least four positions apart on a host. If they were closer, they would share four consecutive letters. Both repeat every four steps, so they would share an entire eight-letter input. Each input belongs to only one loop.</p>
 <p>This spacing argument also works with many hosts. Suppose each takes at least seven steps and all the short loops on each host have the same length, from one to six steps. An average of at least 4.2 short loops per host suffices for the 25/12 bound. Different hosts can use different lengths.</p>
+<h3>How the order limits the ratio</h3>
+<p>A shortest text puts the words in an order that saves as many letters as possible between neighbors. The proof compares that saving with what Greedy can lose. It gives a guarantee for every input with no short repeats, even if different words overlap heavily.</p>
+<details><summary>See the exact inequality and how to use it</summary>
+<p>Let G be the Greedy length and O the shortest possible length. In any shortest order, add up a charge D for each consecutive overlap. Add a separate charge P for repetition within each input word.</p>
+<p><strong>12G + 104 + total D ≤ 25O + total P</strong></p>
+<p>Overlaps of 0, 1, 2, 3 or 4 letters contribute 104, 79, 54, 29 or 4 to D. Longer matches contribute zero. A word has period p if letters p places apart always agree. Shortest periods 1 through 6 contribute 71, 46, 22, 10, 4 or 1 to P. Longer periods contribute zero.</p>
+<p>If total P is at most 104 plus total D, every Greedy run satisfies the 25/12 bound. <a href="https://github.com/ae-hackathons/longest-overlap/blob/main/ORDER.md">Read the proof</a>.</p></details>
 <h3>What remains open</h3>
-<p><strong>Can any set of eight-letter inputs beat 25/12?</strong> Many small hosts that touch one another and paths that end away from their starting point remain possible obstacles.</p>
+<p><strong>Can any set of eight-letter inputs beat 25/12?</strong> If an example exists, one connected group of overlapping words must already beat the bound. Our own construction shows why the new inequality alone cannot decide the question. Every match in a shortest order saves seven letters, so every transition contributes zero. A separate proof settles that family.</p>
 <p>For one host of at least six steps with any mix of one- to six-step loops, a separate Python program checks 10,468 local patterns. Lean verifies the arithmetic of all 7,432 table rows and how their bounds add up. Proving in Lean that the table covers every possible arrangement remains unfinished.</p>
 <p>At length nine, our construction gives a lower bound of 29/14. At every fixed length from eight onward it gives at least 37/18. Each new block uses a fresh symbol.</p>
 </section>
 <section id="resources">
-<p class="label">06 / Research materials</p>
+<p class="label">07 / Research materials</p>
 <h2>Read and verify the results</h2>
-<p>AI assisted the search and formalization. A local replay of 317 theorem declarations across 45 modules found no kernel errors. The browser checks each selected run independently.</p>
-<div class="links"><a href="paper.pdf">Paper (PDF)</a><a href="talk.pdf">Slides (PDF)</a><a href="https://github.com/ae-hackathons/longest-overlap">GitHub repository</a><a href="https://github.com/ae-hackathons/longest-overlap/blob/main/LengthEight/Separated.lean">Exact theorem</a><a href="https://github.com/ae-hackathons/longest-overlap/blob/main/SHARED-CYCLES.md">Proof guide</a><a href="https://github.com/ae-hackathons/longest-overlap/blob/main/experiments8/audit_stars.py">Python checker</a><a href="length-eight-proof.zip">Lean proof ZIP</a><a href="lean-proof.zip">Full project ZIP</a><a href="verification-eight.txt">Verification log</a><a href="https://github.com/ae-hackathons/longest-overlap/blob/main/REVIEW.md">Prior work</a><a href="https://docs.google.com/presentation/d/1HBZKQ39qh2l8LhxpPY6xAWuZrWXPzqIxpRau0SEffYE/edit?usp=drivesdk">ae.studio slides</a><a href="https://drive.google.com/file/d/1bN7a_IUi1F2gvfE0IOCww6l0Cu1g9EmG/view?usp=drivesdk">ae.studio paper</a><a href="https://www.agencyhackathon.com/h/math-hackathon/p/cmxwhu36w0057p6326tercxmg">Hackathon entry</a></div>
+<p>AI assisted the search and formalization. A local replay of 797 theorem declarations across 123 modules found no kernel errors. The browser checks each selected run independently.</p>
+<div class="links"><a href="paper.pdf">Paper (PDF)</a><a href="talk.pdf">Slides (PDF)</a><a href="https://github.com/ae-hackathons/longest-overlap">GitHub repository</a><a href="https://github.com/ae-hackathons/longest-overlap/blob/main/LengthEight/ConnectedOrder.lean">Restricted theorem</a><a href="https://github.com/ae-hackathons/longest-overlap/blob/main/ORDER.md">Proof guide</a><a href="https://github.com/ae-hackathons/longest-overlap/blob/main/experiments8/audit_stars.py">Python checker</a><a href="length-eight-proof.zip">Lean proof ZIP</a><a href="lean-proof.zip">Full project ZIP</a><a href="verification-eight.txt">Verification log</a><a href="https://github.com/ae-hackathons/longest-overlap/blob/main/REVIEW.md">Prior work</a><a href="https://docs.google.com/presentation/d/1HBZKQ39qh2l8LhxpPY6xAWuZrWXPzqIxpRau0SEffYE/edit?usp=drivesdk">ae.studio slides</a><a href="https://drive.google.com/file/d/1bN7a_IUi1F2gvfE0IOCww6l0Cu1g9EmG/view?usp=drivesdk">ae.studio paper</a><a href="https://www.agencyhackathon.com/h/math-hackathon/p/cmxwhu36w0057p6326tercxmg">Hackathon entry</a></div>
 </section></main><footer>Tiago de Gaspari &nbsp; / &nbsp; Math Hackathon &nbsp; / &nbsp; 2026</footer>
 </body></html>

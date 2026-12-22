@@ -31,3 +31,11 @@ for(const [word,offset,start] of [[shared.four,3,5],[shared.six,5,7]]){
 }
 assert(12*shared.worst.length>25*shared.input.length && 12*shared.worst.length<25*shared.best.length);
 console.log("Shared host: 18 windows, 17 legal joins on each route, shortest 25, greedy example 38.");
+const orders=require('./engine.js').pairOrders();
+assert.equal(new Set(orders.map(o=>o.words.join())).size,24);
+for (const {words,matches,text} of orders) {
+  assert(words.every(w=>text.includes(w)));
+  assert.equal(text.length+matches.reduce((s,m)=>s+m,0),32);
+}
+for (const n of [20,26,32]) assert.equal(orders.filter(o=>o.text.length===n).length,8);
+console.log("All 24 path orders checked. Eight orders at each of 20, 26 and 32 letters.");

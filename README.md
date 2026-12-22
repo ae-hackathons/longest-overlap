@@ -4,9 +4,19 @@
 
 [Replay both runs](https://ae-hackathons.github.io/longest-overlap/) · [Research paper](paper.pdf) · [Slides](talk.pdf) · [Length-eight results](LengthEight.lean) · [Verification](verification-eight.txt) · [Literature review](REVIEW.md)
 
-## Length-eight follow-up
+[![The Overlap Trap. Two words, two possible directions.](banner.png)](https://ae-hackathons.github.io/longest-overlap/#order)
 
-[The proof notes](LENGTH-EIGHT.md) and [standalone Lean package](length-eight-proof.zip) give the exact worst greedy length for every block count with arbitrary tie-breaking, a matching supremum of 25/12 on a structured input class, and necessary conditions for any larger unrestricted ratio. The [shared-cycle proof](SHARED-CYCLES.md) adds packing and cover bounds for multiple loops and a separate computer-assisted result for mixed lengths. The unrestricted exact value remains open in this work. Run `./verify-eight.sh` to reproduce [the checks](verification-eight.txt).
+## Which overlaps can coexist?
+
+[Try all 24 orders](https://ae-hackathons.github.io/longest-overlap/#order) of four eight-letter words. The two words on the cover match in both directions. A shortest text uses only one of those matches. With any number of pairs on disjoint alphabets, every Greedy run is optimal and uses ten letters per pair.
+
+For distinct eight-letter inputs, let G be the length Greedy produces and O the shortest possible length. We proved that **12G + 104 ≤ 25O** if no input has a period from one through six. This allows long overlaps between different words. More generally, [the order inequality](ORDER.md) compares repetition inside words against the space lost between neighbors in a shortest text.
+
+A counterexample to the 25/12 bound would have to survive in a single connected group of overlapping words. [The proof of the reduction](LengthEight/ConnectedOrder.lean) and [the limitation of our method](LengthEight/PriceLimit.lean) explain why the unrestricted question remains open. The [local kernel replay](verification-order.txt) checked 797 theorem declarations across 123 modules.
+
+## Earlier length-eight results
+
+[The proof notes](LENGTH-EIGHT.md) and [standalone Lean package](length-eight-proof.zip) give the exact worst greedy length for every block count with arbitrary tie-breaking, a matching supremum of 25/12 on a structured input class, and necessary conditions for any larger unrestricted ratio. The [shared-cycle proof](SHARED-CYCLES.md) adds packing and cover bounds for multiple loops and a separate computer-assisted result for mixed lengths. The [touching-host theorem](TOUCHING.md) proves a sharp six-unit bound for connected eight-step hosts with four- and six-step attachments, and a separate bound for three five-step patterns. The [shared five-step proof](EXCHANGE.md) handles connected groups with shared five-step attachments, examines every host length with a four- and a five-step attachment, and gives a necessary condition for a counterexample involving only trails of at most seven edges. The [repeated-overlap results](PASSAGES.md) prove a matching bound for repeated open-trail contacts, remove one branch of the earlier obstruction, and prove why the matching test alone cannot give a general upper bound. The unrestricted exact value remains open in this work. Run `./verify-eight.sh` to reproduce [the checks](verification-eight.txt).
 
 [Try the three-loop example](https://ae-hackathons.github.io/longest-overlap/#shared). Greedy can use 38 letters for 18 inputs that fit in 25. This disproves a proposed shortcut that compares greedy length to the number of inputs. The ratio against the true minimum is 1.52.
 
@@ -45,7 +55,7 @@ node test.cjs
 python3 -m http.server 8000
 ```
 
-Open [localhost](http://localhost:8000/) for the demo. The [standalone package](lean-proof.zip) contains the proof, paper and replay tests. The two build scripts check the dependencies of 14 original and 52 length-eight results. Python 3.10 or later runs the separate mixed-length check. The general mixed-length proof in Lean still takes an explicit local coverage hypothesis. Read the [local Indago record](INDAGO.md). The demo separately checks every ordered pair affected by each merge and confirms that all inputs occur in the result.
+Open [localhost](http://localhost:8000/) for the demo. The [standalone package](lean-proof.zip) contains the proof, paper and replay tests. The two build scripts check the dependencies of 14 original and 323 length-eight results. Python 3.10 or later runs the separate mixed-length check. The general mixed-length proof in Lean still takes an explicit local coverage hypothesis. Read the [local Indago record](INDAGO.md). The demo separately checks every ordered pair affected by each merge and confirms that all inputs occur in the result.
 
 ## Formalization
 

@@ -93,3 +93,34 @@ for (const [name,w] of [["Shortest",example.best],["Greedy example",example.wors
   el("exampleOutputs").append(name+" ("+w.length+" letters)",code);
 }
 el("exampleOutputs").append("Both runs cover all 18 inputs. All 17 joins in each run use a longest available match. The longer run saves seven letters on each of its first 15 joins, then one and zero.");
+
+{
+  const orders=pairOrders();
+  let index=0;
+  const showOrder=i=>{
+    index=(i+orders.length)%orders.length;
+    const {words,matches,text}=orders[index];
+    const lines=el("pathWords");
+    lines.replaceChildren();
+    let offset=0;
+    for(const [j,w] of words.entries()){
+      const match=j?matches[j-1]:0;
+      const row=document.createElement("div");
+      const mark=document.createElement("mark");
+      mark.textContent=w.slice(0,match);
+      row.append(" ".repeat(offset),mark,w.slice(match));
+      lines.append(row);
+      offset+=8-(matches[j]||0);
+    }
+    put("pathOutput",text);
+    put("orderNum","Order "+(index+1)+" of "+orders.length);
+    put("orderTotal","32 − ("+matches.join(" + ")+") = "+text.length+" letters");
+    put("orderReason",text.length===20?"Both pairs stay together. Each saves six letters. This is one of the eight shortest orders.":text.length===26?"One pair stays together. Splitting the other pair costs six extra letters.":"The pairs alternate. No neighboring words match, so all 32 letters remain.");
+    for (const id of ["groupPairs","splitPairs"]) el(id).setAttribute("aria-pressed",String(id==="groupPairs"?text.length===20:text.length===32));
+  };
+  el("pathPrev").onclick=()=>showOrder(index-1);
+  el("pathNext").onclick=()=>showOrder(index+1);
+  el("groupPairs").onclick=()=>showOrder(0);
+  el("splitPairs").onclick=()=>showOrder(orders.findIndex(o=>o.text.length===32));
+  showOrder(0);
+}

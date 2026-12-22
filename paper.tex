@@ -18,10 +18,10 @@
 {\LARGE\bfseries Shared cycles and greedy\\[3pt] shortest superstrings\par}
 \vspace{12pt}
 Tiago de Gaspari\\
-{\small AI-assisted research note \quad Revised 21 December 2026}
+{\small AI-assisted research note \quad Revised 22 December 2026}
 \end{center}
 \begin{abstract}
-How large can the output of greedy overlap merging be when all input strings have the same length $k$? We give a family with two legal executions on the same input. One attains the optimum. The other gives lower bounds of $25/12$ at $k=8$ and $29/14$ at $k=9$ for the worst-case approximation ratio. For every $k\ge8$ the bound is at least $37/18$. We prove a matching obstruction for a restricted class of two-cycle constructions when $k\equiv0,1\pmod 4$. At length eight, Lean 4 proves that the displayed long execution is worst over all tie orders on this family. We obtain the exact supremum $25/12$ on a broader structural class. A separate mixed-cycle argument uses an external enumeration. The unrestricted value remains unresolved.
+How large can the output of greedy overlap merging be when all input strings have the same length $k$? We give a family with two legal executions on the same input. One attains the optimum. The other gives lower bounds of $25/12$ at $k=8$ and $29/14$ at $k=9$ for the worst-case approximation ratio. For every $k\ge8$ the bound is at least $37/18$. We prove a matching obstruction for a restricted class of two-cycle constructions when $k\equiv0,1\pmod 4$. At length eight, Lean 4 proves that the displayed long execution is worst over all tie orders on this family. We obtain the exact supremum $25/12$ on a broader structural class. We also bound every run in terms of periods of individual inputs and the overlaps in a single optimal order. A separate mixed-cycle argument uses an external enumeration. The unrestricted value remains unresolved.
 \end{abstract}
 \section{Question and results}
 A common superstring contains each input as a contiguous substring. Write $\opt(S)$ for the shortest possible length. The overlap $\ov(u,v)$ is the largest length of a suffix of $u$ equal to a prefix of $v$, possibly zero. Greedy picks an ordered pair of distinct live positions of maximum overlap, replacing the pair by their concatenation with the overlap written once. Define $\rho_k$ as the supremum of $|g|/\opt(S)$ over nonempty finite sets $S$ of length-$k$ strings and all legal greedy outputs $g$. The finite alphabet may vary. This worst-case convention matters when several pairs tie.
@@ -195,6 +195,81 @@ Each row carries potentials $U,V$ for the seven-digit prefix and suffix of its p
 \paragraph{Open cases.}
 Many small hosts can meet without separation, and short open trails can escape the closed-trail estimates. Neither the restricted supremum nor the mixed-length computation decides whether $\rho_8=25/12$. The \href{https://github.com/ae-hackathons/longest-overlap/blob/main/LENGTH-EIGHT.md}{supplement} gives a separate deduction of $\rho_8\le11/4$ using two external bounds. Lean verifies the implication from those bounds only.
 \newpage
+\section{Which overlaps can coexist?}
+Let $I$ contain $n$ distinct eight-letter words, $n>0$. Write $G$ for the length of a legal Greedy output and $O=\opt(I)$. For a permutation $J=(x_1,\ldots,x_n)$ set $k_i=\ov(x_i,x_{i+1})$ for $1\le i<n$. Define $s(J)=\sum_i k_i$.
+
+\begin{lem}\label{path}
+We have $O=8n-\max_J s(J)$. Every shortest cover admits a choice of one occurrence per input whose order maximizes $s$. Every maximizing order has a shortest realization in which the next start is exactly $8-k_i$ positions later.
+\end{lem}
+\begin{proof}
+Read chosen occurrences in order of their starting positions. Distinct equal-length inputs have different starts. The distance to the next start is at least $8-k_i$, including when there is a gap. Conversely, start with $x_1$ and append the unmatched suffix of each next word. This attains length $8n-s(J)$. In a shortest cover there is no room to lose a letter at any step or at either end. See \eightfile{ExactSteps} for the formal equivalence with an arbitrary condition on the chosen order.
+\end{proof}
+A contact on this path uses one outgoing and one incoming position. For nonempty blocks $A,B$, let $[AB]$ denote the overlap from the last word of $A$ to the first of $B$. If a maximizing order splits as $A,B,C$, moving $B$ to either end gives
+\[
+ [AC]+\max\{[BA],[CB]\}\le [AB]+[BC].
+\]
+For a split $A,B,C,D$, exchanging the middle blocks gives
+\[
+ [AC]+[CB]+[BD]\le [AB]+[BC]+[CD].
+\]
+The proof cancels the internal savings of each block (\eightfile{BlockOrder}). These constraints apply directly to original words. A residual Greedy trail need not be contiguous in the optimum.
+
+\paragraph{An exact test family.}
+Use \texttt{ABCDABCD} and \texttt{CDABCDAB}, repeated on $m$ disjoint alphabets, one per pair. Both directions save six letters. Counting both would assign twelve letters of saving to a single join. At least $m-1$ of the $2m-1$ transitions go between alphabets and save nothing. Grouping the pairs attains $6m$ total saving, hence $O=10m$. In the Greedy accounting of \eightfile{Credit}, the two directed contacts force the combined end credits of each pair to be at least twelve. The sum of these credits is twice the total saving. Thus $G\le16m-6m=10m$. Every run attains the optimum (\eightfile{PairOrder} and \eightfile{PairGreedy}). The earlier assignment test in \eightfile{Stress} can exceed its threshold on these inputs.
+
+\newpage
+\section{An order bound for every run}
+A word has period $p$ if letters $p$ positions apart always agree. Put $P(w)$ equal to the charge for the least positive period in the table. Set $D(k)=\max(0,104-25k)$.
+\begin{center}
+\begin{tabular}{lrrrrrrr}
+\toprule
+Least period & 1 & 2 & 3 & 4 & 5 & 6 & 7 or 8\\
+$P(w)$ & 71 & 46 & 22 & 10 & 4 & 1 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{thm}\label{ordered}
+For every legal run on $I$ and every maximizing order $J$,
+\[
+ 12G+104+\sum_{i=1}^{n-1} D(k_i)\ \le\ 25O+\sum_{w\in I}P(w).
+\]
+In particular, if every least period is at least seven, $12G+104\le25O$.
+\end{thm}
+\noindent\emph{Proof.} We detail the cancellation argument, using the local inequalities proved in the cited Lean modules. Let $L$ and $M$ be the lists after exhausting overlaps of seven and then six, respectively. These phases exist by \eightfile{SixPhase}. A border is a common prefix and suffix. For a piece of length $j$ define $R_6$ as $(150-13j)_+$ if it has a border of length six, otherwise $(125-13j)_+$ if it has a border of length five, otherwise zero. Here $u_+=\max(0,u)$. Set $R_7$ to zero except on closed pieces of lengths $8,\ldots,13$, where its values in order are $25,50,45,32,19,6$.
+
+For $b\in M$ let $i_b$ denote the incoming credit in \eightfile{Rebate}. Put $a_b=(\max(23,\lfloor(196-13|b|)/2\rfloor)-i_b)_+$. For each six-letter $z$ take
+\[
+ F(z)=\max\bigl(\{0\}\cup\{a_b-25(6-\ov(z,b)): b\in M\}\bigr).
+\]
+This lies in $[0,46]$ and rises by at most 25 per shift (\eightfile{SixValue}). For $w$ of length $j$ put $p=F(\text{first six of }w)$, $q=F(\text{last six of }w)$. Use the smaller of the two costs
+\[
+ C(w)=\min\{25j+p-150-q,\ 12j-(23-p)_+-(q-23)_+\}.
+\]
+The two end credits sum to at most six times the saved lengths at the ends. The contact inequalities in \eightfile{SixValue} and \eightfile{Blended} give $12G\le\sum_M(C+R_6)$. At a six-letter join the inner endpoints have the same price. Substitution in the minimum gives subadditivity, hence $\sum_M C\le\sum_L C$.
+\newpage
+\subsection*{Proof of Theorem~\ref{ordered}, continued}
+\begingroup\renewcommand{\qedsymbol}{$\square$}
+For a seven-letter string $z$, put $H(z)=F(\text{last six of }z)$ if $z$ ends a piece of $L$, and $H(z)=25+F(\text{first six of }z)$ otherwise. Then $0\le H\le71$, and $H$ rises by at most 25 per shift. Let $u_x,v_x$ denote the first and last seven letters of $x$. Assign each input $x$ the cost $T(x)=25+H(u_x)-H(v_x)$.
+
+These costs telescope along a trail in $L$. An open trail cannot start at the end of another piece, since the seven-letter phase has finished. Thus its sum of $T$ equals the first argument of the minimum defining $C$. For closed pieces the excess is at most $R_7$ by \eightfile{LiftBridge} and \eightfile{ShortBorders}. It follows that
+\[
+ 12G\le\sum_I T+\sum_L R_7+\sum_M R_6.
+\]
+A border of length $b$ on a piece of length $j$ forces period $j-b$ on its eight-letter windows. The proof in \eightfile{PeriodicBound} reserves an additional allowance for pieces of length eight or nine that could form a short bordered piece at a six-letter join. It proves $\sum_L R_7+\sum_M R_6\le\sum_I P$ by induction over these joins.
+
+Finally, set $S_i=175+H(v_{x_i})-25k_i-H(u_{x_{i+1}})$. Shifting from $v_{x_i}$ to $u_{x_{i+1}}$ takes $7-k_i$ steps, so $S_i\ge0$. The range bound gives $S_i\ge104-25k_i$. Summing in the optimal order now yields
+\[
+ \sum_I T + \sum_i S_i = 25O-175+H(u_{x_1})-H(v_{x_n})\le 25O-104.
+\]
+Combining these estimates proves the theorem (\eightfile{PathSlack}).\hfill$\square$
+\endgroup
+
+\paragraph{A connected obstruction.}
+If no positive overlap crosses a partition in either direction, the two optimal lengths add by projecting an order onto its parts. Greedy can first cross only at zero, after which no join saves any letters. Its length therefore splits into two attainable lengths. A violation must survive on one side. Iteration gives a connected witness (\eightfile{ConnectedOrder}).
+
+\paragraph{Limit of the method.}
+In Theorem~\ref{exactfam} every optimal transition has $k_i=7$. Thus $S_i=0$ for every admissible $H$. For the two loops per block, $\sum_L R_7=32r>104$ once $r\ge4$. Even the residual test can therefore fail on a connected family that satisfies the target bound (\eightfile{PriceLimit}). The exact unrestricted value remains open.
+\newpage
 \section{Comparisons and verification}
 Chukhin et al.~\cite{ck,merged} use cycles of lengths $k$ and $k-3$ with one letter of overlap, giving $\rho_k\ge2$ for $k\ge6$. We shorten the second cycle to $k-2m-2$ and control the resulting overlap by the two runs of $b$'s. The net excess over twice the number of inputs is $m$ per block. Shibata's original three-cycle argument \cite{shi} gives stronger bounds than ours for many larger even lengths. The variable-length problem allows inputs of different sizes and has different bounds \cite{merged}.
 
@@ -211,7 +286,7 @@ $k$ & Earlier family \cite{ksl} & This family & Earlier input count & Our input 
 The fractions compare limiting lower bounds. Counts compare particular finite witnesses above two. The differences in bounds are $1/36$ and $1/42$. The earlier manuscript \cite{ksl} distinguishes its prose generalizations from its finite Lean certificates. Our comparison uses its indexed results, entries GS13, GS16, GS20 and GS23. Its landing page redirected during our review. We have not independently audited its code. We make no claim of priority, minimal witness size or an exact unrestricted value.
 
 \subsection*{Formal scope and reproduction}
-The \href{https://github.com/ae-hackathons/longest-overlap}{project} uses Lean 4.35.0 and its standard library. Run \texttt{./verify.sh} and \texttt{./verify-eight.sh}. A local Indago replay checked 317 theorem declarations in 45 modules. The mixed-case enumeration runs separately with \texttt{python3 experiments8/audit\_stars.py}. The parameter $d$ in Lean is $m-1$. \src{Windows} proves the counting bound. \src{Rule} defines legal runs and proves the first merge phase. \src{Circuits} and \src{Unique} prove the window permutation and distinctness. \src{Bounds} and \src{Play} verify the remaining moves. \src{Ceiling} proves the local bound $gN\le(2N+m)n$. The aggregation across restricted blocks above is ordinary summation. \href{https://github.com/ae-hackathons/longest-overlap/blob/main/Overlap.lean}{\texttt{Overlap.lean}} proves the two executions and rational lower bounds. The browser replay is a separate numerical check. AI assisted the search, proofs, code and exposition. Independent review is welcome.
+The \href{https://github.com/ae-hackathons/longest-overlap}{project} uses Lean 4.35.0 and its standard library. Run \texttt{./verify.sh} and \texttt{./verify-eight.sh}. A local Indago replay checked 797 theorem declarations in 123 modules. The mixed-case enumeration runs separately with \texttt{python3 experiments8/audit\_stars.py}. The parameter $d$ in Lean is $m-1$. \src{Windows} proves the counting bound. \src{Rule} defines legal runs and proves the first merge phase. \src{Circuits} and \src{Unique} prove the window permutation and distinctness. \src{Bounds} and \src{Play} verify the remaining moves. \src{Ceiling} proves the local bound $gN\le(2N+m)n$. The aggregation across restricted blocks above is ordinary summation. \href{https://github.com/ae-hackathons/longest-overlap/blob/main/Overlap.lean}{\texttt{Overlap.lean}} proves the two executions and rational lower bounds. The browser replay is a separate numerical check. AI assisted the search, proofs, code and exposition. Independent review is welcome.
 
 \begin{thebibliography}{4}\small
 \bibitem{ck} N. Chukhin, A. S. Kulikov, I. Mihajlin and A. Smal. \emph{The Greedy Superstring Algorithm Achieves Ratio 2 for Strings of Length 6 Already}. \href{https://arxiv.org/abs/2608.20018}{arXiv:2608.20018}, 2026.

@@ -7,3 +7,4 @@
 { k: 9, r: 32, inputs: 448, best: 456, long: 928, steps: 447 }
 Two complete traces per instance, negative controls and structural checks through k=110 passed.
 Shared host: 18 windows, 17 legal joins on each route, shortest 25, greedy example 38.
+All 24 path orders checked. Eight orders at each of 20, 26 and 32 letters.
